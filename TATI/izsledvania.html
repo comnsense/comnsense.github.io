@@ -562,9 +562,35 @@ function applySnapshot(snapshot){
  if(snapshot?.bookId!=='1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0'||snapshot.sheetName!=='Изследвания')throw Error('Източникът не е потвърден. Проверете адреса /exec и внедрете актуалния Code.gs от архива.');
  apply(snapshot.grid,'Google Sheets · Изследвания');
 }
+const medicalWebApp = 'https://script.google.com/macros/s/AKfycbwoJt0HlACuuByAZDPJWnvK8CBRqgb3EBAFxaoBUWFE_eOIXCQqZ4bjTuUZecT7LQzk/exec';
+const labCsvUrl = document.querySelector('#manual-import a[href*="/gviz/tq"]').href;
+async function readSharedLabSheet(){
+  let response;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+    response=await fetch(labCsvUrl,{credentials:'omit',cache:'no-store',signal:controller.signal});
+    if(!response.ok || !/text\/csv|application\/csv/i.test(response.headers.get('Content-Type')||''))return false;
+    const grid=parseGrid(await response.text(),',');
+    apply(grid,'Google Sheets · Изследвания');
+    return true;
+  }catch(error){
+    if(error.name==='AbortError'||error instanceof TypeError)return false;
+    throw error;
+  }finally{clearTimeout(timeout);}
+}
+function applyReturnedLabs(value,request){
+  if(Array.isArray(value) && request.endpoint===medicalWebApp){
+    apply(value,'Google Sheets · медицинско Apps Script приложение');
+    return;
+  }
+  applySnapshot(value);
+}
 async function syncSheets(){
   refresh.disabled=true;
+  syncStatus.textContent="Зареждане на лист „Изследвания“…";
   try{
+    if(await readSharedLabSheet())return;
     if(window.google?.script?.run){
       const grid=await new Promise((ok,fail)=>google.script.run.withSuccessHandler(ok).withFailureHandler(fail).getLabSnapshot());
       applySnapshot(grid);return;
@@ -573,8 +599,8 @@ async function syncSheets(){
     if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(resultsUrl)){endpoint.focus();throw Error('Въведете адреса /exec от внедряването Web app.');}
     const state=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
     const keys=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);
-    sessionStorage.setItem(requestKey,JSON.stringify({state,time:Date.now(),privateKey:await crypto.subtle.exportKey('jwk',keys.privateKey)}));
-    const url=new URL(resultsUrl);url.searchParams.set('returnTo',location.origin+location.pathname);url.searchParams.set('action','labs');url.searchParams.set('state',state);
+    sessionStorage.setItem(requestKey,JSON.stringify({state,endpoint:resultsUrl,time:Date.now(),privateKey:await crypto.subtle.exportKey('jwk',keys.privateKey)}));
+    const url=new URL(resultsUrl);url.searchParams.set('returnTo',location.origin+location.pathname.replace(/\/$/,''));url.searchParams.set('action','labs');url.searchParams.set('state',state);
     url.searchParams.set('pub',encode64(await crypto.subtle.exportKey('raw',keys.publicKey)));
     syncStatus.textContent='Продължете с профила на собственика в Google.';location.assign(url.href);
   }catch(err){manual.open=true;syncStatus.textContent='Обновяването не завърши. '+err.message+' Можете да заредите частния CSV файл.';}
@@ -594,7 +620,7 @@ async function receiveGrid(){
     const aes=await crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['decrypt']);
     let data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(fragment.get('iv')),additionalData:new TextEncoder().encode(req.state)},aes,decode64(fragment.get('data')));
     if(fragment.get('z')==='1')data=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    applySnapshot(JSON.parse(new TextDecoder().decode(data)));sessionStorage.removeItem(requestKey);
+    applyReturnedLabs(JSON.parse(new TextDecoder().decode(data)),req);sessionStorage.removeItem(requestKey);
   }catch(e){manual.open=true;syncStatus.textContent='Резултатите не са обновени. '+e.message;}
 }
 refresh.onclick=syncSheets;
