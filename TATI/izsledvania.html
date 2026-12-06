@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Изследвания по дати</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;color:#193246;background:#f0f5f5}header{background:#12384a;color:white;padding:32px max(5vw,18px)}h1{margin:.1em 0 .45em;font-size:clamp(32px,5vw,54px)}header a,button{background:#066c60;color:white;border:0;padding:9px 14px;border-radius:7px;font:inherit;cursor:pointer}header a{display:inline-block;background:white;color:#105a52}main{max-width:1240px;margin:auto;padding:18px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}article,section{background:white;border:1px solid #cedfdd;border-radius:12px;padding:16px;margin-bottom:16px}article{margin:0}h3{margin:0}svg{width:100%;display:block}circle{cursor:pointer}circle:focus{stroke:#bc6500;stroke-width:3}small{color:#48636b}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.91rem}td,th{text-align:left;padding:7px;border-bottom:1px solid #dae7e4;vertical-align:top}th{background:#eaf4f1}select{font:inherit;padding:5px}summary{cursor:pointer}output{display:block;min-height:3em;background:#edf6f4;padding:8px;border-radius:5px;font-size:.9rem}#cards+h2{margin-top:2rem}header{background:linear-gradient(115deg,#12374b,#145e61)}body{background:#edf2f3}article{box-shadow:0 4px 18px #133e4e0b;border-top:3px solid var(--series,#406877);padding:20px}article h3{font-size:1.35rem}article h3+small{display:none}.stat{display:flex;align-items:baseline;gap:6px;color:var(--series);margin-top:12px}.stat b{font-size:1.85rem;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{font-size:.9rem}.stat time{margin-left:auto;font-size:.85rem;color:#526673}article svg{background:linear-gradient(#fff,#f6f9fa);border-radius:9px;margin:8px 0}circle.active{stroke:#142e40;stroke-width:2.5}article output{font-size:.81rem;background:#f3f7f7;min-height:0}article details{margin-top:10px}select{border-radius:6px;border:1px solid #aabec3;background:white}#cards{align-items:start}@media(max-width:500px){article{padding:14px}main{padding:12px}}
 :root{--sidebar:240px}body{padding-left:var(--sidebar)}.side{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#12384a;color:white;padding:26px 16px;overflow:auto;z-index:10}.side strong{display:block;font-size:19px;margin-bottom:24px}.side a{display:block;color:#e1eeee;text-decoration:none;padding:11px 12px;border-radius:7px;margin:4px 0;font-size:14px}.side a:hover,.side a.current{background:#176d70;color:white}.side small{color:#b8d4d5;display:block;margin:22px 12px 6px}.side hr{border:0;border-top:1px solid #ffffff25;margin:18px 0}html{scroll-behavior:smooth}section,[id]{scroll-margin-top:16px}.abnormal td{color:#a11823;font-weight:600}.sync{font-size:13px;color:#48636b}@media(max-width:760px){body{padding-left:0}.side{position:sticky;top:0;width:100%;padding:8px 12px;max-height:34vh}.side strong,.side small,.side hr{display:none}.side nav{display:flex;flex-wrap:wrap;gap:2px}.side a{padding:6px 9px;margin:0}header{padding:20px}}
 </style>
@@ -478,7 +479,7 @@ showMarkers.onclick=()=>{
  showMarkers.textContent=expand?'Скрий списъка':'Виж всички';
 };
 document.getElementById('marker-index').onclick=e=>{if(e.target.getAttribute('href')==='#single-results')document.getElementById('single-results').open=true;};
-function reset(){filter.replaceChildren(...['Всички',...new Set(db['Резултати'].slice(1).map(r=>r[1]))].map(x=>new Option(x,x)));draw()}db['Резултати']=[db['Резултати'][0],...groupRows(db['Резултати'].slice(1))];const selectedPeriod=new URLSearchParams(location.search).get("period");if([...document.querySelector("#period").options].some(o=>o.value===selectedPeriod))document.querySelector("#period").value=selectedPeriod;reset();filter.onchange=draw;document.querySelector('#period').onchange=()=>{filter.value='Всички';draw()};
+function reset(){const selected=filter.value;filter.replaceChildren(...['Всички',...new Set(db['Резултати'].slice(1).map(r=>r[1]))].map(x=>new Option(x,x)));if([...filter.options].some(o=>o.value===selected))filter.value=selected;draw()}db['Резултати']=[db['Резултати'][0],...groupRows(db['Резултати'].slice(1))];const selectedPeriod=new URLSearchParams(location.search).get("period");if([...document.querySelector("#period").options].some(o=>o.value===selectedPeriod))document.querySelector("#period").value=selectedPeriod;reset();filter.onchange=draw;document.querySelector('#period').onchange=()=>{filter.value='Всички';draw()};
 for(const name of ['Микробиология','Образни изследвания']){
  const [head,...rows]=db[name];
  if(name==='Микробиология')document.querySelector('#other').innerHTML='<h2>'+name+'</h2>'+table(head,rows);
@@ -512,13 +513,14 @@ function parseGrid(text, separator) {
   if (quoted) throw Error('Незатворени кавички в данните.');
   row.push(cell);rows.push(row);return rows.filter(r=>r.some(v=>String(v??'').trim()));
 }
+const extraHeaders=['№ Запис','НОРМА','норма MIN-','норма MAX','№ Резултат'];
 function normalize(grid) {
   if (!Array.isArray(grid) || !Array.isArray(grid[0])) return null;
   const names=grid[0].map(v=>String(v??'').trim().toLowerCase());
   const indexes=expectedHeaders.map(v=>names.indexOf(v.toLowerCase()));
   if (indexes.includes(-1) || new Set(names.filter(Boolean)).size!==names.filter(Boolean).length) throw Error('Проверете заглавията на колоните.');
   const ids=new Map();
-  const keyColumn=names.findIndex(n=>['id','идентификатор на запис','row id','record id','result id','идентификатор'].includes(n));
+  const keyColumn=names.findIndex(n=>['id','идентификатор на запис','№ запис','row id','record id','result id','идентификатор'].includes(n));
   return grid.slice(1).filter(row=>Array.isArray(row)&&row.some(v=>v!=null&&String(v).trim())).map(row=>{
     const r=indexes.map(i=>row[i]??'');
     let day=String(r[0]).trim().replace(/^(\d{4}-\d{2}-\d{2})T.+$/,'$1')
@@ -527,7 +529,7 @@ function normalize(grid) {
     if(!/^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(day) || (day.length===10 && (!Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0,10)!==day))) throw Error('Неразпозната дата в листа с резултати.');
     if(!String(r[2]).trim()||r[3]==='')throw Error('Липсва показател или резултат.');r[0]=day; r[1]=String(r[1]).trim();r[2]=String(r[2]).trim();
     if (/^-?\d+([.,]\d+)?$/.test(String(r[3]).trim())) r[3]=Number(String(r[3]).trim().replace(',','.'));
-    if(names.includes('локация'))r.push(String(row[names.indexOf('локация')]??'').trim());r.sourceIdentity=JSON.stringify(row);
+    r.push(String(row[names.indexOf('локация')]??'').trim());for(const label of extraHeaders)r.push(row[names.indexOf(label.toLowerCase())]??'');r.sourceIdentity=JSON.stringify(row);
     if(keyColumn>=0 && String(row[keyColumn]??'').trim()){
       const id=String(row[keyColumn]).trim();
       if(ids.has(id) && ids.get(id)!==r.sourceIdentity)throw Error('Един идентификатор сочи различни записи. Проверете листа преди обновяване.');
@@ -540,12 +542,12 @@ const cacheKey='md-dos-labs-source-check-v1', requestKey='md-dos-lab-request';
 
 function displayGrid(rows, origin, time) {
   rows=groupRows(rows);
-  db['Резултати']=[rows.some(r=>r.length>8)?[...expectedHeaders,'Локация']:expectedHeaders,...rows];reset();renderRows();
+  db['Резултати']=[[...expectedHeaders,'Локация',...extraHeaders],...rows];reset();renderRows();
   syncStatus.textContent=origin+' · '+rows.length+' записа · '+new Date(time).toLocaleString('bg-BG');
 }
 function apply(grid, origin) {
   const rows=normalize(grid);
-  if (!rows?.length) throw Error('Липсват данни с осемте колони от листа с резултати и заглавния ред.');
+  if (!rows) throw Error('Липсват данни с осемте колони от листа с резултати и заглавния ред.');
   const time=Date.now();displayGrid(rows,origin,time);
   try{localStorage.setItem(cacheKey,JSON.stringify({grid,time,origin}));}
   catch{syncStatus.textContent+=' · Данните са заредени само за тази сесия. Браузърът не разреши запазване.';}
@@ -555,96 +557,39 @@ document.getElementById('csv').onchange=async e=>{
   try {const file=e.target.files[0];if(!file)return;const value=await file.text();importText(value,value.split('\n')[0].includes(';')?';':',');}
   catch(error){syncStatus.textContent=error.message;}finally{e.target.value='';}
 };
-const decode64=value=>Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-function encode64(data){let raw='';for(const b of new Uint8Array(data))raw+=String.fromCharCode(b);return btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function applySnapshot(snapshot){
- if(snapshot?.bookId!=='1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0'||snapshot.sheetName!=='Изследвания')throw Error('Източникът не е потвърден. Проверете адреса /exec и внедрете актуалния Code.gs от архива.');
- apply(snapshot.grid,'Google Sheets · Изследвания');
-}
-const medicalWebApp = 'https://script.google.com/macros/s/AKfycbwoJt0HlACuuByAZDPJWnvK8CBRqgb3EBAFxaoBUWFE_eOIXCQqZ4bjTuUZecT7LQzk/exec';
-const labCsvUrl = document.querySelector('#manual-import a[href*="/export?"]').href;
-async function readSharedLabSheet(){
-  const alternate = new URL(labCsvUrl);
-  alternate.pathname = alternate.pathname.replace(/\/export$/, '/gviz/tq');
-  alternate.searchParams.delete('format');
-  alternate.searchParams.set('tqx','out:csv');
-  for(const source of [labCsvUrl,alternate.href]){
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),8000);
-    let csv;
-    try{
-      const response=await fetch(source,{credentials:'omit',cache:'no-store',signal:controller.signal});
-      if(!response.ok || /html/i.test(response.headers.get('Content-Type')||''))continue;
-      csv=await response.text();
-    }catch(error){
-      if(error.name==='AbortError'||error instanceof TypeError)continue;
-      throw error;
-    }finally{clearTimeout(timeout);}
-    if(!csv.trim() || csv.trimStart().startsWith('<'))continue;
-    apply(parseGrid(csv,','),'Google Sheets · Изследвания');
-    return true;
-  }
-  return false;
-}
-function applyReturnedLabs(value,request){
-  if(Array.isArray(value) && request.endpoint===medicalWebApp){
-    apply(value,'Google Sheets · медицинско Apps Script приложение');
-    return;
-  }
-  applySnapshot(value);
-}
-async function syncSheets(){
+
+const publicHeaders = ["№ Запис", "Дата", "Вид", "Показател", "Резултат", "Единица", "Референтни стойности", "НОРМА", "норма MIN-", "норма MAX", "Източник", "Бележка", "Локация", "№ Резултат"];
+const publicBook = '1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0';
+async function syncSheets() {
+  if(refresh.disabled)return;
   refresh.disabled=true;
-  document.getElementById("owner-sync")?.remove();
-  syncStatus.textContent="Зареждане на лист „Изследвания“…";
-  try{
-    if(await readSharedLabSheet())return;
-    if(window.google?.script?.run){
-      const grid=await new Promise((ok,fail)=>google.script.run.withSuccessHandler(ok).withFailureHandler(fail).getLabSnapshot());
-      applySnapshot(grid);return;
+  const prior=syncStatus.textContent;
+  syncStatus.textContent='Проверка за нови резултати…';
+  const csvUrl=document.querySelector('#manual-import a').href;
+  const sources=[endpoint.value+'?action=publicLabs',csvUrl];
+  try {
+    for(const [index,url] of sources.entries()){
+      try {
+        const response=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000)});
+        if(!response.ok)continue;
+        let grid;
+        if(index===0){
+          const snapshot=await response.json();
+          if(snapshot.bookId!==publicBook || snapshot.sheetName!=='Изследвания')continue;
+          grid=snapshot.grid;
+        }else grid=parseGrid(await response.text(),',');
+        const names=grid[0].map(x=>String(x).trim().toLowerCase());
+        if(!publicHeaders.every(x=>names.includes(x.toLowerCase())))continue;
+        apply(grid,'Обновено от Google Sheets · Изследвания');
+        return;
+      }catch{}
     }
-    const resultsUrl=endpoint.value.trim();
-    if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(resultsUrl)){endpoint.focus();throw Error('Въведете адреса /exec от внедряването Web app.');}
-    const state=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
-    const keys=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);
-    sessionStorage.setItem(requestKey,JSON.stringify({state,endpoint:resultsUrl,time:Date.now(),privateKey:await crypto.subtle.exportKey('jwk',keys.privateKey)}));
-    const url=new URL(resultsUrl);url.searchParams.set('returnTo',location.origin+location.pathname.replace(/\/$/,''));url.searchParams.set('action','labs');url.searchParams.set('state',state);
-    url.searchParams.set('pub',encode64(await crypto.subtle.exportKey('raw',keys.publicKey)));
-    manual.open=true;
-    syncStatus.textContent='Браузърът не успя да прочете листа. Изтеглете CSV от връзката по-долу и изберете файла тук или ';
-    const ownerLink=document.createElement('a');
-    ownerLink.id='owner-sync';
-    ownerLink.href=url.href;
-    ownerLink.textContent='продължете през Apps Script с профила на собственика';
-    syncStatus.append(ownerLink);
-  }catch(err){manual.open=true;syncStatus.textContent='Обновяването не завърши. '+err.message+' Можете да заредите частния CSV файл.';}
-  finally{refresh.disabled=false;}
-}
-async function receiveGrid(){
-  const fragment=new URLSearchParams(location.hash.slice(1));
-  if(!fragment.has('labReturn'))return;
-  document.querySelector('#sheet-sync > details').open=true;
-  history.replaceState(null,'',location.pathname+location.search+'#sheet-sync');
-  try{
-    const req=JSON.parse(sessionStorage.getItem(requestKey));
-    if(!req || req.state!==fragment.get('labReturn') || Date.now()-req.time>30*60000)throw Error('Сесията е изтекла. Започнете ново обновяване.');
-    if((fragment.get('data')||'').length>66000)throw Error('Използвайте CSV за тази таблица.');
-    const priv=await crypto.subtle.importKey('jwk',req.privateKey,{name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);
-    const pub=await crypto.subtle.importKey('raw',decode64(fragment.get('peer')),{name:'ECDH',namedCurve:'P-256'},false,[]);
-    const aes=await crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['decrypt']);
-    let data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(fragment.get('iv')),additionalData:new TextEncoder().encode(req.state)},aes,decode64(fragment.get('data')));
-    if(fragment.get('z')==='1')data=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    applyReturnedLabs(JSON.parse(new TextDecoder().decode(data)),req);sessionStorage.removeItem(requestKey);
-  }catch(e){manual.open=true;syncStatus.textContent='Резултатите не са обновени. '+e.message;}
+    const last=prior.split(' · Синхронизацията')[0];
+    syncStatus.textContent=last+' · Синхронизацията е недостъпна. Показани са последните заредени данни.';
+  }finally{refresh.disabled=false;}
 }
 refresh.onclick=syncSheets;
 renderRows();
-try{
-  const saved=JSON.parse(localStorage.getItem(cacheKey));
-  if(saved && Number.isFinite(saved.time)){
-    const rows=normalize(saved.grid);
-    if(rows?.length)displayGrid(rows,saved.origin||'Последно заредени резултати',saved.time);
-  }
-}catch{}
-receiveGrid();
+syncSheets();
+setInterval(()=>{if(!document.hidden)syncSheets()},60000);
 </script><script>const dossierMenu=document.querySelector('#dossier-menu>details');const narrowMenu=matchMedia('(max-width:800px)');function fitMenu(){dossierMenu.open=!narrowMenu.matches}fitMenu();narrowMenu.addEventListener('change',fitMenu);</script><footer class="dossier-footer">Поверително медицинско досие · 2026 г.<br>Предназначено за медицинско проследяване и консултации със специалисти.</footer><script>(()=>{const m=document.querySelector('#dossier-menu>details');const q=matchMedia('(max-width:800px)');const resize=()=>{m.open=!q.matches};resize();q.addEventListener('change',resize)})();</script></body></html>
