@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="bg"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -573,7 +572,431 @@ body>footer.dossier-footer{padding:16px 12px 26px;text-align:center;background:#
 </header>
 
 <main>
-<section class="last" id="current-status"><h2>Хоспитализация Токуда 02.12-05.12</h2>На 02.12 пациентът е приет в Токуда за смяна на временния диализен катетър.<p>Изписан от Токуда на 05.12. Гръдният хирург е преценил по снимката, че дренаж не се налага, и е обсъдил тумора като причина за намаления дихателен капацитет. Количествено сравнение на излива не е предоставено.</p><p><strong> Повторни пристъпи на задух.</strong>След вдигане на кръвно следва епизод на задух, спира лекарство за кръвно налягане. По време на епизодите сатурацията е нормална. Хемоглобинът нисък мсе още. Лекуващия екип го обяснява с тумора който наамаля капацитета на дроба.</p><p><a href="#hb-trend">Хемоглобин и кръвопреливане</a> · <a href="#warning-signs">11–20 ноември</a> · <a href="#return-25">Повторен прием на 25.11</a></p><a href="#summer-labs">Юли – септември</a>　<a href="#discharge-labs">29.11 – 01.12</a>　<a href="#cxr-diagnoses">Рентгенографии на гръдния кош</a>　<section id="key-events">
+<section class="last" id="current-status"><section id="plan"><h2>Токуда 02-05.12
+</h2><ol></ol> 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клиничен казус · Медицинско досие</title>
+
+<style>
+:root {
+    --sidebar: 250px;
+    --navy: #12384a;
+    --teal: #066c60;
+    --background: #edf2f3;
+    --text: #193246;
+    --muted: #526673;
+    --border: #cedfdd;
+    --red: #a11823;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding-left: var(--sidebar);
+    font: 16px/1.6 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+/* Странично меню */
+
+.side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar);
+    background: var(--navy);
+    color: white;
+    padding: 28px 16px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.side strong {
+    display: block;
+    font-size: 20px;
+    padding: 0 12px;
+    margin-bottom: 24px;
+}
+
+.side a {
+    display: block;
+    color: #dce9ed;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    margin: 5px 0;
+    font-size: 14px;
+    transition: background .2s;
+}
+
+.side a:hover,
+.side a.current {
+    background: #176d70;
+    color: white;
+}
+
+.side small {
+    display: block;
+    color: #a9c9ce;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin: 26px 12px 8px;
+}
+
+.side hr {
+    border: 0;
+    border-top: 1px solid #ffffff25;
+    margin: 20px 12px;
+}
+
+/* Заглавна част */
+
+header {
+    background: linear-gradient(115deg, #12374b, #145e61);
+    color: white;
+    padding: 42px 5%;
+    border-bottom: 4px solid #76b9ae;
+}
+
+header small {
+    color: #b9dfd9;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+}
+
+header p {
+    margin: 0;
+    color: #d8e9eb;
+    max-width: 750px;
+}
+
+/* Основно съдържание */
+
+main {
+    max-width: 1240px;
+    margin: auto;
+    padding: 28px;
+}
+
+section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px #133e4e08;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 23px;
+    margin: 0 0 18px;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+p { margin: 0 0 12px; }
+
+a { color: var(--teal); }
+
+.muted { color: var(--muted); }
+
+/* Основни етапи */
+
+.phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.phase {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.phase small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.phase h3 {
+    color: var(--navy);
+    margin-top: 8px;
+}
+
+.phase p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.phase.critical {
+    border-top-color: var(--red);
+}
+
+.phase.critical h3 {
+    color: var(--red);
+}
+
+/* Хронология */
+
+.timeline {
+    border-left: 3px solid #b8d4d5;
+    padding-left: 24px;
+    margin-left: 6px;
+}
+
+.event {
+    position: relative;
+    padding: 0 0 22px;
+}
+
+.event:last-child {
+    padding-bottom: 0;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    background: var(--teal);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 4px;
+}
+
+.event p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.event.critical::before {
+    background: var(--red);
+}
+
+.event.critical .date,
+.event.critical h3 {
+    color: var(--red);
+}
+
+/* Бележки */
+
+.note {
+    border-left: 4px solid var(--teal);
+    background: #edf6f4;
+    padding: 15px 18px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 12px 28px 28px;
+    text-align: center;
+}
+
+/* Мобилна версия */
+
+@media (max-width: 760px) {
+    body { padding-left: 0; }
+
+    .side {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        padding: 8px 12px;
+        max-height: 35vh;
+    }
+
+    .side strong,
+    .side small,
+    .side hr {
+        display: none;
+    }
+
+    .side nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    .side a {
+        padding: 7px 9px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    header { padding: 26px 18px; }
+    main { padding: 14px; }
+    section { padding: 18px; }
+}
+
+@media print {
+    .side { display: none; }
+    body { padding: 0; background: white; }
+    header { background: white; color: black; }
+    header p, header small { color: black; }
+    section, .phase { box-shadow: none; }
+    .event, .phase { break-inside: avoid; }
+}
+</style>
+<style></style><style>#key-events{border-top:4px solid #913a50}#key-events .critical,#key-events .critical h3,#key-events .critical .date{color:#832d46}#key-events .critical:before{background:#913a50}</style>
+
+
+
+<section id="lab-results" style="max-width:1180px;margin:20px auto 0;padding:0 28px;">
+  <h2 style="color:#12384a;font-size:23px;margin:0 0 16px;">Какво показват изследванията</h2>
+  <div class="scroll">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="background:#edf6f4;">
+          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">Показател</th>
+          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">01.12, реанимация</th>
+          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">02.12, Токуда</th>
+          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">04.12, Токуда</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Креатинин, µmol/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">342</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">364,1</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">407,5</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Урея, mmol/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">13,6</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">13,8</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">15,4</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Хемоглобин, g/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">78</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">98</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">CRP, mg/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">95,8</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">92,2</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Албумин, g/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">26</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">36,1</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Калий, mmol/L</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">4,1</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">4,4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="doctors-roles" style="max-width:1180px;margin:20px auto 0;padding:0 28px;">
+  <h2 style="color:#12384a;font-size:23px;margin:0 0 16px;">Лекарски екип </h2>
+  <dl style="margin:0;">
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Проф. д-р Васил Йорданов Червенков</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Съдов хирург от оперативния екип, посочен и като началник на клиниката.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Борис Николаев Илчев</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Съдов хирург от оперативния екип и лекарят, изготвил епикризата.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Соня Илчева</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Анестезиолог от оперативния екип.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Джулия Ивайлова Хаджиева</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Кардиолог. Описва кризата на 04.12, повлияването след Хлофазолин и плана при продължаващ задух.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Проф. д-р Цветан Раднев Минчев</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Гръден хирург. На 05.12 преценява, че левият излив е за проследяване.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Иван В. Плачков</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Подписал по-ранното рентгеново описание.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Калояна В. Калева</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Подписала рентгеновото описание от 04.12, в което са отчетени увеличеният ляв излив и двустранният застой.</dd>
+  </dl>
+</section><dl style="margin:0;">
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">02.12</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Приет е заради оток на дясната ръка. Доплерът показва забавен кръвоток в дясната подключична вена, като са обсъдени притискане и тромбоза. Окончателната диагноза е „Притискане на вена“. Кръвното при приемане е 160/90.</dd>
+
+    
+    
+
+    
+    
+
+    
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Извършена е интервенция на дясната подключична вена и е поставен тунелиран катетър GlidePath 19 cm в дясната вътрешна яремна вена за хемодиализа. Точната оперативна находка е описана твърде кратко в епикризата, за да се установи дали е имало тромб и какво точно е направено по вената.</dd>
+
+<dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">		Кардиологът документира задух на фона на хипертонична криза, който се повлиява добре след Хлофазолин. При консултацията кръвното е 160/100, а сатурацията е 100% на кислород. Препоръчана е и отбременителна хемодиализа, ако симптомите не се повлияят от терапията. В текста няма потвърждение, че такава процедура е проведена за този епизод.
+
+
+</dd><dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Спрямо снимката от 02.12 има увеличение на левия плеврален излив и двустранни застойни промени. Продължават да се виждат туморната формация и ателектазата вляво, тоест участък от белия дроб остава непълно разгънат.</dd>
+
+
+<dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">		Гръдният хирург оценява левия излив като минимален и подходящ за проследяване, без показание за пункция или дренаж към момента на прегледа. При изписване доплерът показва работеща съдова реконструкция. Дадени са указания за продължаване на хемодиализата и два контролни прегледа по съдова хирургия.</dd>
+
+    
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Спрямо снимката от 02.12 има увеличение на левия плеврален излив и двустранни застойни промени. Продължават да се виждат туморната формация и ателектазата вляво, тоест участък от белия дроб остава непълно разгънат.</dd>
+  </dl>
+
+
+<section id="epicrisis-comparison" style="max-width:1180px;margin:20px auto;padding:0 28px;">
+  
+  <dl style="margin:0;">
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">„14 курса лъчелечение“</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">За гръдната лъчетерапия в София имаме 15 планирани и 6 съобщени проведени фракции, с последна процедура на 20.11. Отделно за мозъчната метастаза са записани 30 Gy в 5 фракции. От разчетения текст не става ясно за кое лечение се отнася числото 14. Точният брой за гръдния кош трябва да се свери с протокола от лъчетерапията.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">„На хрониодиализа от 27.10“</dt>
+    
+
+    
+    
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">„Гладък постоперативен период“ и „без настъпили усложнения“</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">В същия документ кардиологът описва задух при хипертонична криза следобед на 04.12, след сутрешната интервенция. Възможно е заключението да се отнася до хода на съдовата операция, но като обобщение на целия престой то пропуска кризата. Документът не установява причинна връзка между катетъра и задуха.</dd>
+
+    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Кръвно 160/100 при кардиологичния преглед</dt>
+    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Това е стойността при консултацията, след като вече е описано повлияване от Хлофазолин. Пиковото кръвно по време на кризата не е записано. Затова тези 160/100 не могат да потвърдят или опровергаят съобщеното от вас покачване до около 200.</dd>
+  </dl>
+</section> 
+ 
+
+ 
+ </section><p>Изписан от Токуда на 05.12. Гръдният хирург е преценил по снимката, че дренаж не се налага, и е обсъдил тумора като причина за намаления дихателен капацитет. Количествено сравнение на излива не е предоставено.</p><p><a href="#hb-trend">Хемоглобин и кръвопреливане</a> · <a href="#warning-signs">11–20 ноември</a> · <a href="#return-25">Повторен прием на 25.11</a></p><a href="#summer-labs">Юли – септември</a>　<a href="#discharge-labs">29.11 – 01.12</a>　<a href="#cxr-diagnoses">Рентгенографии на гръдния кош</a>　<section id="key-events">
     <h2>Ключови събития</h2>
 
     <div class="timeline">
@@ -673,7 +1096,9 @@ CRRT е спряна на 29.11, кислородът — на 30.11. Изпис
         </div>
 
     <div class="event"><div class="date">01.12.2026 · 16:00</div><h3>Изписване от реанимацията</h3><p>Престоят е от 25.11 в 22:00 ч. до 01.12 в 16:00 ч.</p></div></div>
-<a href="lechenie-sofia.html#intensive-care">Престой в реанимацията и изследвания по дати</a> </section><section id="warning-signs"><h2>7. Периодът 11–20 ноември · предупредителни признаци</h2><div class="lab-strip"><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Хемоглобин, g/L. 11.11 — 74, 18.11 — 69"><polyline points="30.0,30.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">74</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">69</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure><figure><figcaption>Креатинин · µmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Креатинин, µmol/L. 11.11 — 402, 18.11 — 452"><polyline points="30.0,85.0 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">402</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">452</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="CRP, mg/L. 11.11 — 183,6, 18.11 — 155,9"><polyline points="30.0,30.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">183,6</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">155,9</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure></div><div class="ks-scroll"><table><thead><tr><th scope="col">Дата</th><th scope="col">Наблюдение</th></tr></thead><tbody><tr><td>11.11</td><td>Съобщено кървене от катетъра. Hb 74 g/L, CRP 183,6 mg/L, креатинин 402 µmol/L.</td></tr><tr><td>12–13.11</td><td>Корекция на катетъра на 12.11. Семейството съобщава за температура и втрисане на 13.11.</td></tr><tr><td>16.11</td><td>При онкологичния преглед са описани кашлица и отслабено везикуларно дишане.</td></tr><tr><td>18.11</td><td>Hb 69 g/L, CRP 155,9 mg/L, креатинин 452 µmol/L.</td></tr><tr><td>19–20.11</td><td>По семейни сведения изливът е бил известен при позиционирането. Обсъдено е кръвопреливане. <strong>20.11 · Последна фракция на лъчетерапията по семейни сведения.</strong></td></tr></tbody></table></div></section><section id="hb-trend"><h2>1. Динамика на хемоглобина</h2><figure class="hb-series"><figcaption>Хемоглобин · 11 ноември – 1 декември 2026 г. (g/L)</figcaption><small>Оцветената лента отбелязва съобщеното кръвопреливане през нощта на 23 срещу 24.11.</small><div class="ks-scroll"><svg viewBox="0 0 680 224" style="display:block;width:100%;height:auto" role="img" aria-label="Хемоглобин около съобщеното кръвопреливане. Двете проби на 26 ноември са показани отделно. Всички стойности са в таблицата."><path d="M38 175.0 H655" stroke="#d4e2e5"></path><text x="30" y="179.0" text-anchor="end">60</text><path d="M38 143.0 H655" stroke="#d4e2e5"></path><text x="30" y="147.0" text-anchor="end">70</text><path d="M38 111.0 H655" stroke="#d4e2e5"></path><text x="30" y="115.0" text-anchor="end">80</text><path d="M38 79.0 H655" stroke="#d4e2e5"></path><text x="30" y="83.0" text-anchor="end">90</text><path d="M38 47.0 H655" stroke="#d4e2e5"></path><text x="30" y="51.0" text-anchor="end">100</text><rect x="396" y="40" width="29" height="135" fill="#14818b" opacity=".12"></rect><polyline fill="none" stroke="#156677" stroke-width="2.5" points="48,130.2 251,146.2 396,143.0 425,107.8 454,152.6"></polyline><polyline fill="none" stroke="#156677" stroke-width="2.5" points="512,152.6 541,159.0 570,104.6 599,111.0 628,117.4"></polyline><circle cx="48" cy="130.2" r="4.3" fill="#116877"><title>11.11 · 74 g/L</title></circle><circle cx="251" cy="146.2" r="4.3" fill="#116877"><title>18.11 · 69 g/L</title></circle><circle cx="396" cy="143.0" r="4.3" fill="#116877"><title>23.11 · 70 g/L</title></circle><circle cx="425" cy="107.8" r="4.3" fill="#116877"><title>24.11 · 81 g/L</title></circle><circle cx="454" cy="152.6" r="4.3" fill="#116877"><title>25.11 · 67 g/L</title></circle><circle cx="483" cy="127.0" r="4.3" fill="#116877"><title>26.11 · 75 g/L</title></circle><circle cx="483" cy="59.8" r="4.3" fill="#116877"><title>26.11 · 96 g/L</title></circle><circle cx="512" cy="152.6" r="4.3" fill="#116877"><title>27.11 · 67 g/L</title></circle><circle cx="541" cy="159.0" r="4.3" fill="#116877"><title>28.11 · 65 g/L</title></circle><circle cx="570" cy="104.6" r="4.3" fill="#116877"><title>29.11 · 82 g/L</title></circle><circle cx="599" cy="111.0" r="4.3" fill="#116877"><title>30.11 · 80 g/L</title></circle><circle cx="628" cy="117.4" r="4.3" fill="#116877"><title>01.12 · 78 g/L</title></circle><text x="48" y="201" text-anchor="middle">11.11</text><text x="251" y="201" text-anchor="middle">18.11</text><text x="396" y="201" text-anchor="middle">23.11</text><text x="483" y="201" text-anchor="middle">26.11</text><text x="570" y="201" text-anchor="middle">29.11</text><text x="628" y="201" text-anchor="middle">01.12</text></svg></div></figure><details><summary>Хемоглобин по дати и кръвопреливане</summary><div class="ks-scroll"><table><thead><tr><th scope="col">Дата или събитие</th><th scope="col">Хемоглобин (g/L)</th></tr></thead><tbody><tr><td>23.11</td><td>70</td></tr><tr><td>Нощта на 23 срещу 24.11</td><td>Съобщено кръвопреливане</td></tr><tr><td>24.11</td><td>81</td></tr><tr><td>25.11</td><td>67</td></tr><tr><td>26.11</td><td>75 и 96 · отделни проби, часовете липсват</td></tr><tr><td>27.11</td><td>67</td></tr><tr><td>28.11</td><td>65</td></tr><tr><td>29.11</td><td>82</td></tr><tr><td>30.11</td><td>80</td></tr><tr><td>01.12</td><td>78</td></tr></tbody></table></div></details><p>Анемията продължава и при изписването. За оценка на ефекта от всяко преливане са нужни часът на пробата преди и след него, броят единици и данните за кървене, вливания и диализа.  </p></section><section id="summer-labs"><h3>Преди лъчетерапията · юли – септември</h3><p>На 31.08 креатининът е 133,28 µmol/L. В по-късната нефрологична анамнеза за септември е записан креатинин 130 µmol/L без точен ден.</p><div class="lab-strip"><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Хемоглобин · g/L — 17.07 · 116, 31.08 · 116, 11.09 · 103"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,31.00 223.07,31.00 271.00,82.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="31.0" r="4" fill="#126c79"><title>17.07 · 116 g/L</title></circle><text x="27.0" y="21.0" text-anchor="middle" font-weight="700">116</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="31.0" r="4" fill="#126c79"><title>31.08 · 116 g/L</title></circle><text x="223.07142857142858" y="21.0" text-anchor="middle" font-weight="700">116</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="82.0" r="4" fill="#126c79"><title>11.09 · 103 g/L</title></circle><text x="271.0" y="72.0" text-anchor="middle" font-weight="700">103</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>Левкоцити · G/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Левкоцити · G/L — 17.07 · 39,6, 31.08 · 26,8, 11.09 · 10,7"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,31.00 223.07,53.59 271.00,82.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="31.0" r="4" fill="#126c79"><title>17.07 · 39,6 G/L</title></circle><text x="27.0" y="21.0" text-anchor="middle" font-weight="700">39,6</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="53.58823529411765" r="4" fill="#126c79"><title>31.08 · 26,8 G/L</title></circle><text x="223.07142857142858" y="43.58823529411765" text-anchor="middle" font-weight="700">26,8</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="82.0" r="4" fill="#126c79"><title>11.09 · 10,7 G/L</title></circle><text x="271.0" y="72.0" text-anchor="middle" font-weight="700">10,7</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>Тромбоцити · G/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Тромбоцити · G/L — 17.07 · 389, 31.08 · 377, 11.09 · 585"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,79.06 223.07,82.00 271.00,31.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="79.0576923076923" r="4" fill="#126c79"><title>17.07 · 389 G/L</title></circle><text x="27.0" y="69.0576923076923" text-anchor="middle" font-weight="700">389</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="82.0" r="4" fill="#126c79"><title>31.08 · 377 G/L</title></circle><text x="223.07142857142858" y="72.0" text-anchor="middle" font-weight="700">377</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="31.0" r="4" fill="#126c79"><title>11.09 · 585 G/L</title></circle><text x="271.0" y="21.0" text-anchor="middle" font-weight="700">585</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="CRP · mg/L — 17.07 · 11,95, 31.08 · 70,8"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,82.00 271.00,31.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="82.0" r="4" fill="#126c79"><title>17.07 · 11,95 mg/L</title></circle><text x="27.0" y="72.0" text-anchor="middle" font-weight="700">11,95</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="271.0" cy="31.0" r="4" fill="#126c79"><title>31.08 · 70,8 mg/L</title></circle><text x="271.0" y="21.0" text-anchor="middle" font-weight="700">70,8</text><text x="271.0" y="118" text-anchor="middle">31.08</text></svg></figure></div><h3>Бъбречните каналчета и предходното лечение с Халоксан</h3><p>След като бъбреците филтрират кръвта, малки каналчета връщат в нея полезни вещества като глюкоза и фосфат. Ифосфамидът (Халоксан) може да увреди клетките на тези каналчета. Тогава част от тези вещества се губят с урината. При по-тежко увреждане бъбреците могат да филтрират кръвта по-слабо и креатининът да се повиши. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7241707-7538-4d1a-91e7-3a25a91e0b9a">Лекарствена информация за ифосфамид</a></p><p>Августовският креатинин е основание да се проследи бъбречната функция спрямо датите на курсовете. Ехографията описва запазени размери и паренхим с повишена ехогенност II–III степен и свободно оттичане.</p></section><section id="discharge-labs"><h2>Какво показват резултатите след спиране на CRRT?</h2><p>Продължителната диализа е провеждана от 26 до 29.11. На 30.11 е спрян допълнителният кислород, докато креатининът и уреята продължават да се покачват. Изписването от реанимация е на 01.12 в 16:00 ч. според семейството.</p><div class="lab-strip"><figure><figcaption>Креатинин · µmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Креатинин, µmol/L. 29.11 — 107, 30.11 — 216, 01.12 — 342"><polyline points="30.0,85.0 150.0,59.5 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">107</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="59.48936170212766" r="4" fill="#126c79"></circle><text x="150.0" y="49.48936170212766" text-anchor="middle">216</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">342</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Урея · mmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Урея, mmol/L. 29.11 — 3,6, 30.11 — 7,4, 01.12 — 13,6"><polyline points="30.0,85.0 150.0,64.1 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">3,6</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="64.1" r="4" fill="#126c79"></circle><text x="150.0" y="54.099999999999994" text-anchor="middle">7,4</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">13,6</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>eGFR · mL/min</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="eGFR, mL/min. 29.11 — 69, 30.11 — 29, 01.12 — 17"><polyline points="30.0,30.0 150.0,72.3 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">69</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="72.3076923076923" r="4" fill="#126c79"></circle><text x="150.0" y="62.30769230769231" text-anchor="middle">29</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">17</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="CRP, mg/L. 29.11 — 59,3, 30.11 — 97,7, 01.12 — 95,8"><polyline points="30.0,85.0 150.0,30.0 270.0,32.7" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">59,3</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="29.999999999999993" r="4" fill="#126c79"></circle><text x="150.0" y="19.999999999999993" text-anchor="middle">97,7</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="32.72135416666667" r="4" fill="#126c79"></circle><text x="270.0" y="22.72135416666667" text-anchor="middle">95,8</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Албумин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Албумин, g/L. 29.11 — 31, 30.11 — 26, 01.12 — 26"><polyline points="30.0,30.0 150.0,85.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">31</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="85.0" r="4" fill="#126c79"></circle><text x="150.0" y="75.0" text-anchor="middle">26</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">26</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Общ белтък · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Общ белтък, g/L. 29.11 — 54, 30.11 — 45, 01.12 — 46"><polyline points="30.0,30.0 150.0,85.0 270.0,78.9" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">54</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="85.0" r="4" fill="#126c79"></circle><text x="150.0" y="75.0" text-anchor="middle">45</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="78.88888888888889" r="4" fill="#126c79"></circle><text x="270.0" y="68.88888888888889" text-anchor="middle">46</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Хемоглобин, g/L. 29.11 — 82, 30.11 — 80, 01.12 — 78"><polyline points="30.0,30.0 150.0,57.5 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">82</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="57.5" r="4" fill="#126c79"></circle><text x="150.0" y="47.5" text-anchor="middle">80</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">78</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure></div><details open=""><summary>Стойности по дати</summary><div class="ks-scroll"><table><thead><tr><th scope="col">Показател</th><th scope="col">29.11</th><th scope="col">30.11</th><th scope="col">01.12</th></tr></thead><tbody><tr><td>Креатинин · µmol/L</td><td>107</td><td>216</td><td>342</td></tr><tr><td>Урея · mmol/L</td><td>3,6</td><td>7,4</td><td>13,6</td></tr><tr><td>eGFR · mL/min</td><td>69</td><td>29</td><td>17</td></tr><tr><td>CRP · mg/L</td><td>59,3</td><td>97,7</td><td>95,8</td></tr><tr><td>Албумин · g/L</td><td>31</td><td>26</td><td>26</td></tr><tr><td>Общ белтък · g/L</td><td>54</td><td>45</td><td>46</td></tr><tr><td>Хемоглобин · g/L</td><td>82</td><td>80</td><td>78</td></tr></tbody></table></div></details></section><a href="izsledvania.html">Всички лабораторни резултати и референтни стойности</a><section>
+<a href="lechenie-sofia.html#intensive-care">Престой в реанимацията и изследвания по дати</a> </section>
+
+<section id="delay-review"><h2>Забавяне и последици</h2><p><strong>Допуснато ли е забавяне на необходимо изследване, лечение или прием? Ако да, допринесло ли е за последващото влошаване?</strong></p><dl><dt>18–24.11 · Кръвопреливане</dt><dd>По уточнение на семейството на 18.11 е планирано кръвопреливане, а близките съобщават за преливане през нощта на 23 срещу 24.11. Кога са направени назначението и самото преливане? Как е проследен Hb през интервала?</dd><dt>21–24.11 · Плеврален излив</dt><dd>Близките съобщават, че на 21.11 е обсъден дренаж и е отложен за работен ден. Как са проследявани дишането и изливът дотогава? За първия престой в реанимация и за съобщеното източване липсват потвърждаващи протоколи в предоставеното досие.</dd><dt>23–26.11 · Диализа</dt><dd>По семейни сведения диализата на 23.11 е прекъсната, следващата е планирана за 25.11, но пациентът не стига до нея. На 26.11 в реанимацията е започната продължителна диализа. Защо е избрана датата 25.11, защо процедурата е пропусната и как са контролирани течностите и електролитите до 26.11?</dd></dl></section><section id="warning-signs"><h2>7. Периодът 11–20 ноември · предупредителни признаци</h2><div class="lab-strip"><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Хемоглобин, g/L. 11.11 — 74, 18.11 — 69"><polyline points="30.0,30.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">74</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">69</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure><figure><figcaption>Креатинин · µmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Креатинин, µmol/L. 11.11 — 402, 18.11 — 452"><polyline points="30.0,85.0 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">402</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">452</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="CRP, mg/L. 11.11 — 183,6, 18.11 — 155,9"><polyline points="30.0,30.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">183,6</text><text x="30.0" y="119" text-anchor="middle">11.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">155,9</text><text x="270.0" y="119" text-anchor="middle">18.11</text></svg></figure></div><div class="ks-scroll"><table><thead><tr><th scope="col">Дата</th><th scope="col">Наблюдение</th></tr></thead><tbody><tr><td>11.11</td><td>Съобщено кървене от катетъра. Hb 74 g/L, CRP 183,6 mg/L, креатинин 402 µmol/L.</td></tr><tr><td>12–13.11</td><td>Корекция на катетъра на 12.11. Семейството съобщава за температура и втрисане на 13.11.</td></tr><tr><td>16.11</td><td>При онкологичния преглед са описани кашлица и отслабено везикуларно дишане.</td></tr><tr><td>18.11</td><td>Hb 69 g/L, CRP 155,9 mg/L, креатинин 452 µmol/L.</td></tr><tr><td>19–20.11</td><td>По семейни сведения изливът е бил известен при позиционирането. Обсъдено е кръвопреливане. <strong>20.11 · Последна фракция на лъчетерапията по семейни сведения.</strong></td></tr></tbody></table></div></section><section id="hb-trend"><h2>1. Динамика на хемоглобина</h2><figure class="hb-series"><figcaption>Хемоглобин · 11 ноември – 1 декември 2026 г. (g/L)</figcaption><small>Оцветената лента отбелязва съобщеното кръвопреливане през нощта на 23 срещу 24.11.</small><div class="ks-scroll"><svg viewBox="0 0 680 224" style="display:block;width:100%;height:auto" role="img" aria-label="Хемоглобин около съобщеното кръвопреливане. Двете проби на 26 ноември са показани отделно. Всички стойности са в таблицата."><path d="M38 175.0 H655" stroke="#d4e2e5"></path><text x="30" y="179.0" text-anchor="end">60</text><path d="M38 143.0 H655" stroke="#d4e2e5"></path><text x="30" y="147.0" text-anchor="end">70</text><path d="M38 111.0 H655" stroke="#d4e2e5"></path><text x="30" y="115.0" text-anchor="end">80</text><path d="M38 79.0 H655" stroke="#d4e2e5"></path><text x="30" y="83.0" text-anchor="end">90</text><path d="M38 47.0 H655" stroke="#d4e2e5"></path><text x="30" y="51.0" text-anchor="end">100</text><rect x="396" y="40" width="29" height="135" fill="#14818b" opacity=".12"></rect><polyline fill="none" stroke="#156677" stroke-width="2.5" points="48,130.2 251,146.2 396,143.0 425,107.8 454,152.6"></polyline><polyline fill="none" stroke="#156677" stroke-width="2.5" points="512,152.6 541,159.0 570,104.6 599,111.0 628,117.4"></polyline><circle cx="48" cy="130.2" r="4.3" fill="#116877"><title>11.11 · 74 g/L</title></circle><circle cx="251" cy="146.2" r="4.3" fill="#116877"><title>18.11 · 69 g/L</title></circle><circle cx="396" cy="143.0" r="4.3" fill="#116877"><title>23.11 · 70 g/L</title></circle><circle cx="425" cy="107.8" r="4.3" fill="#116877"><title>24.11 · 81 g/L</title></circle><circle cx="454" cy="152.6" r="4.3" fill="#116877"><title>25.11 · 67 g/L</title></circle><circle cx="483" cy="127.0" r="4.3" fill="#116877"><title>26.11 · 75 g/L</title></circle><circle cx="483" cy="59.8" r="4.3" fill="#116877"><title>26.11 · 96 g/L</title></circle><circle cx="512" cy="152.6" r="4.3" fill="#116877"><title>27.11 · 67 g/L</title></circle><circle cx="541" cy="159.0" r="4.3" fill="#116877"><title>28.11 · 65 g/L</title></circle><circle cx="570" cy="104.6" r="4.3" fill="#116877"><title>29.11 · 82 g/L</title></circle><circle cx="599" cy="111.0" r="4.3" fill="#116877"><title>30.11 · 80 g/L</title></circle><circle cx="628" cy="117.4" r="4.3" fill="#116877"><title>01.12 · 78 g/L</title></circle><text x="48" y="201" text-anchor="middle">11.11</text><text x="251" y="201" text-anchor="middle">18.11</text><text x="396" y="201" text-anchor="middle">23.11</text><text x="483" y="201" text-anchor="middle">26.11</text><text x="570" y="201" text-anchor="middle">29.11</text><text x="628" y="201" text-anchor="middle">01.12</text></svg></div></figure><details><summary>Хемоглобин по дати и кръвопреливане</summary><div class="ks-scroll"><table><thead><tr><th scope="col">Дата или събитие</th><th scope="col">Хемоглобин (g/L)</th></tr></thead><tbody><tr><td>23.11</td><td>70</td></tr><tr><td>Нощта на 23 срещу 24.11</td><td>Съобщено кръвопреливане</td></tr><tr><td>24.11</td><td>81</td></tr><tr><td>25.11</td><td>67</td></tr><tr><td>26.11</td><td>75 и 96 · отделни проби, часовете липсват</td></tr><tr><td>27.11</td><td>67</td></tr><tr><td>28.11</td><td>65</td></tr><tr><td>29.11</td><td>82</td></tr><tr><td>30.11</td><td>80</td></tr><tr><td>01.12</td><td>78</td></tr></tbody></table></div></details><p>Анемията продължава и при изписването. За оценка на ефекта от всяко преливане са нужни часът на пробата преди и след него, броят единици и данните за кървене, вливания и диализа.  </p></section><section id="summer-labs"><h3>Преди лъчетерапията · юли – септември</h3><p>На 31.08 креатининът е 133,28 µmol/L. В по-късната нефрологична анамнеза за септември е записан креатинин 130 µmol/L без точен ден.</p><div class="lab-strip"><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Хемоглобин · g/L — 17.07 · 116, 31.08 · 116, 11.09 · 103"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,31.00 223.07,31.00 271.00,82.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="31.0" r="4" fill="#126c79"><title>17.07 · 116 g/L</title></circle><text x="27.0" y="21.0" text-anchor="middle" font-weight="700">116</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="31.0" r="4" fill="#126c79"><title>31.08 · 116 g/L</title></circle><text x="223.07142857142858" y="21.0" text-anchor="middle" font-weight="700">116</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="82.0" r="4" fill="#126c79"><title>11.09 · 103 g/L</title></circle><text x="271.0" y="72.0" text-anchor="middle" font-weight="700">103</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>Левкоцити · G/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Левкоцити · G/L — 17.07 · 39,6, 31.08 · 26,8, 11.09 · 10,7"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,31.00 223.07,53.59 271.00,82.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="31.0" r="4" fill="#126c79"><title>17.07 · 39,6 G/L</title></circle><text x="27.0" y="21.0" text-anchor="middle" font-weight="700">39,6</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="53.58823529411765" r="4" fill="#126c79"><title>31.08 · 26,8 G/L</title></circle><text x="223.07142857142858" y="43.58823529411765" text-anchor="middle" font-weight="700">26,8</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="82.0" r="4" fill="#126c79"><title>11.09 · 10,7 G/L</title></circle><text x="271.0" y="72.0" text-anchor="middle" font-weight="700">10,7</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>Тромбоцити · G/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="Тромбоцити · G/L — 17.07 · 389, 31.08 · 377, 11.09 · 585"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,79.06 223.07,82.00 271.00,31.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="79.0576923076923" r="4" fill="#126c79"><title>17.07 · 389 G/L</title></circle><text x="27.0" y="69.0576923076923" text-anchor="middle" font-weight="700">389</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="223.07142857142858" cy="82.0" r="4" fill="#126c79"><title>31.08 · 377 G/L</title></circle><text x="223.07142857142858" y="72.0" text-anchor="middle" font-weight="700">377</text><text x="223.07142857142858" y="118" text-anchor="middle">31.08</text><circle cx="271.0" cy="31.0" r="4" fill="#126c79"><title>11.09 · 585 G/L</title></circle><text x="271.0" y="21.0" text-anchor="middle" font-weight="700">585</text><text x="271.0" y="118" text-anchor="middle">11.09</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 145" role="img" aria-label="CRP · mg/L — 17.07 · 11,95, 31.08 · 70,8"><line x1="22" x2="277" y1="31" y2="31" stroke="#cfdee3"></line><line x1="22" x2="277" y1="56" y2="56" stroke="#cfdee3"></line><line x1="22" x2="277" y1="82" y2="82" stroke="#cfdee3"></line><polyline points="27.00,82.00 271.00,31.00" fill="none" stroke="#126c79"></polyline><circle cx="27.0" cy="82.0" r="4" fill="#126c79"><title>17.07 · 11,95 mg/L</title></circle><text x="27.0" y="72.0" text-anchor="middle" font-weight="700">11,95</text><text x="27.0" y="118" text-anchor="middle">17.07</text><circle cx="271.0" cy="31.0" r="4" fill="#126c79"><title>31.08 · 70,8 mg/L</title></circle><text x="271.0" y="21.0" text-anchor="middle" font-weight="700">70,8</text><text x="271.0" y="118" text-anchor="middle">31.08</text></svg></figure></div><h3>Бъбречните каналчета и предходното лечение с Халоксан</h3><p>След като бъбреците филтрират кръвта, малки каналчета връщат в нея полезни вещества като глюкоза и фосфат. Ифосфамидът (Халоксан) може да увреди клетките на тези каналчета. Тогава част от тези вещества се губят с урината. При по-тежко увреждане бъбреците могат да филтрират кръвта по-слабо и креатининът да се повиши. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7241707-7538-4d1a-91e7-3a25a91e0b9a">Лекарствена информация за ифосфамид</a></p><p>Августовският креатинин е основание да се проследи бъбречната функция спрямо датите на курсовете. Ехографията описва запазени размери и паренхим с повишена ехогенност II–III степен и свободно оттичане.</p></section><section id="discharge-labs"><h2>Какво показват резултатите след спиране на CRRT?</h2><p>Продължителната диализа е провеждана от 26 до 29.11. На 30.11 е спрян допълнителният кислород, докато креатининът и уреята продължават да се покачват. Изписването от реанимация е на 01.12 в 16:00 ч. според семейството.</p><div class="lab-strip"><figure><figcaption>Креатинин · µmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Креатинин, µmol/L. 29.11 — 107, 30.11 — 216, 01.12 — 342"><polyline points="30.0,85.0 150.0,59.5 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">107</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="59.48936170212766" r="4" fill="#126c79"></circle><text x="150.0" y="49.48936170212766" text-anchor="middle">216</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">342</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Урея · mmol/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Урея, mmol/L. 29.11 — 3,6, 30.11 — 7,4, 01.12 — 13,6"><polyline points="30.0,85.0 150.0,64.1 270.0,30.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">3,6</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="64.1" r="4" fill="#126c79"></circle><text x="150.0" y="54.099999999999994" text-anchor="middle">7,4</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="30.0" r="4" fill="#126c79"></circle><text x="270.0" y="20.0" text-anchor="middle">13,6</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>eGFR · mL/min</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="eGFR, mL/min. 29.11 — 69, 30.11 — 29, 01.12 — 17"><polyline points="30.0,30.0 150.0,72.3 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">69</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="72.3076923076923" r="4" fill="#126c79"></circle><text x="150.0" y="62.30769230769231" text-anchor="middle">29</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">17</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>CRP · mg/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="CRP, mg/L. 29.11 — 59,3, 30.11 — 97,7, 01.12 — 95,8"><polyline points="30.0,85.0 150.0,30.0 270.0,32.7" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="85.0" r="4" fill="#126c79"></circle><text x="30.0" y="75.0" text-anchor="middle">59,3</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="29.999999999999993" r="4" fill="#126c79"></circle><text x="150.0" y="19.999999999999993" text-anchor="middle">97,7</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="32.72135416666667" r="4" fill="#126c79"></circle><text x="270.0" y="22.72135416666667" text-anchor="middle">95,8</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Албумин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Албумин, g/L. 29.11 — 31, 30.11 — 26, 01.12 — 26"><polyline points="30.0,30.0 150.0,85.0 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">31</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="85.0" r="4" fill="#126c79"></circle><text x="150.0" y="75.0" text-anchor="middle">26</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">26</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Общ белтък · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Общ белтък, g/L. 29.11 — 54, 30.11 — 45, 01.12 — 46"><polyline points="30.0,30.0 150.0,85.0 270.0,78.9" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">54</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="85.0" r="4" fill="#126c79"></circle><text x="150.0" y="75.0" text-anchor="middle">45</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="78.88888888888889" r="4" fill="#126c79"></circle><text x="270.0" y="68.88888888888889" text-anchor="middle">46</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure><figure><figcaption>Хемоглобин · g/L</figcaption><svg viewBox="0 0 300 135" role="img" aria-label="Хемоглобин, g/L. 29.11 — 82, 30.11 — 80, 01.12 — 78"><polyline points="30.0,30.0 150.0,57.5 270.0,85.0" fill="none" stroke="#126c79" stroke-width="2.5"></polyline><circle cx="30.0" cy="30.0" r="4" fill="#126c79"></circle><text x="30.0" y="20.0" text-anchor="middle">82</text><text x="30.0" y="119" text-anchor="middle">29.11</text><circle cx="150.0" cy="57.5" r="4" fill="#126c79"></circle><text x="150.0" y="47.5" text-anchor="middle">80</text><text x="150.0" y="119" text-anchor="middle">30.11</text><circle cx="270.0" cy="85.0" r="4" fill="#126c79"></circle><text x="270.0" y="75.0" text-anchor="middle">78</text><text x="270.0" y="119" text-anchor="middle">01.12</text></svg></figure></div><details open=""><summary>Стойности по дати</summary><div class="ks-scroll"><table><thead><tr><th scope="col">Показател</th><th scope="col">29.11</th><th scope="col">30.11</th><th scope="col">01.12</th></tr></thead><tbody><tr><td>Креатинин · µmol/L</td><td>107</td><td>216</td><td>342</td></tr><tr><td>Урея · mmol/L</td><td>3,6</td><td>7,4</td><td>13,6</td></tr><tr><td>eGFR · mL/min</td><td>69</td><td>29</td><td>17</td></tr><tr><td>CRP · mg/L</td><td>59,3</td><td>97,7</td><td>95,8</td></tr><tr><td>Албумин · g/L</td><td>31</td><td>26</td><td>26</td></tr><tr><td>Общ белтък · g/L</td><td>54</td><td>45</td><td>46</td></tr><tr><td>Хемоглобин · g/L</td><td>82</td><td>80</td><td>78</td></tr></tbody></table></div></details></section><a href="izsledvania.html">Всички лабораторни резултати и референтни стойности</a><section>
 
 <section id="tokuda"><h2>Хоспитализация в Токуда</h2><section><h3>Нефрология · епикриза от 28 октомври</h3><p class="critical"><strong>Остра бъбречна недостатъчност при прием: креатинин 723,5 µmol/L.</strong></p><div class="scroll"><table><caption>Данни от епикризата</caption><tbody><tr><th scope="row">Прием / изписване</th><td>22.10.2026, 13:58 ч. / 28.10.2026, 10:30 ч.</td></tr><tr><th scope="row">Клинична пътека</th><td>87.1 · диагностика и лечение на остра бъбречна недостатъчност при лица над 18 години</td></tr><tr><th scope="row">Окончателна диагноза</th><td>Друга остра бъбречна недостатъчност (N17.8). Хемодиализа посредством остър съдов достъп (ОСД).</td></tr><tr><th scope="row">Анамнеза</th><td>Креатинин 130 µmol/L през септември 2026 г. Денят на пробата не е посочен.</td></tr><tr><th scope="row">При прием</th><td>Афебрилен. Сърдечна честота 80 уд./мин. Везикуларно дишане без прибавени хрипове.</td></tr><tr><th scope="row">Придружаващи заболявания</th><td>Застойна сърдечна недостатъчност (I50.0), артериална хипертония (I10) и неуточнен гастрит (K29.7).</td></tr></tbody></table></div><p><strong>Значение за хронологията.</strong> Застойната сърдечна недостатъчност е вписана при приема на 22.10. Това е предходна находка за обсъждане при оценката на водния баланс, застоя и плевралните изливи през ноември.</p><p><strong>По време на престоя.</strong> При незадоволителна диуреза и задържане на високи стойности на азотните тела е проведена хемодиализа. На 27.10 е поставен временен катетър. Уринната култура показва <i>Streptococcus agalactiae</i>. Проведени са антибиотично лечение и кръвопреливане.</p><p><strong>При изписване.</strong> В епикризата са отбелязани подобрение, насочване към дома, планово поставяне на постоянен катетър и активно проследяване. <strong class="red-follow">Посочени са два контролни прегледа в рамките на 30 дни и изследвания след една седмица — ПКК, CRP, креатинин, урея, калий, натрий и стерилна урина.</strong></p><p><strong>Продължаване на лъчетерапията.</strong> По семейни сведения след изписването пациентът продължава лъчетерапията в Младост и диализата в Токуда. В указанията за изписване от нефрология не е отбелязано превеждане по лъчетерапевтична пътека. Датата на възобновяване и административният прием се уточняват по документите на Младост.</p><p><strong>Бъбречна ехография.</strong> Описани са нормални размери, съхранен паренхим с повишена ехогенност II–III степен, без нарушения на дренажа и без конкременти. Заключение: „Дифузен паренхимен процес на бъбреците“.</p><small>Епикриза, стр. 1–6 · REPORTS.pdf, стр. 11–16.</small></section><section><h3>Лабораторна динамика</h3><div class="scroll"><table><thead><tr><th>Дата</th><th>Креатинин µmol/L</th><th>Hb g/L</th><th>CRP mg/L</th></tr></thead><tbody><tr><td>22.10</td><td>723,5</td><td>70</td><td>218,85</td></tr><tr><td>23.10</td><td>691</td><td>53</td><td>205,04</td></tr><tr><td>24.10</td><td>649,1</td><td>65</td><td>—</td></tr><tr><td>25.10</td><td>615,1</td><td>77</td><td>61,46</td></tr><tr><td>26.10</td><td>589,1</td><td>90</td><td>65,09</td></tr><tr><td>28.10</td><td>462,7</td><td>81</td><td>45,81</td></tr></tbody></table></div><a href="izsledvania.html">Всички изследвания и графики</a></section><a class="epicrisis-link" href="https://drive.google.com/file/d/1T0dQsI3QiAgSwjP6m8ueHrP8wMJEk67n/view?usp=sharing" target="_blank" rel="noopener noreferrer">Виж епикриза · Токуда · 22–28.10.2026</a></section><section id="cxr-diagnoses"><h3>Рентгенографии на гръдния кош</h3><p><strong>23.10.2026 · Токуда. </strong>Лицева проекция в право положение. Сянка на торакален дрен вляво. Няма рентгенови данни за пневмоторакс. Маса с лобулирани контури в лявото средно и горно белодробно поле, с проекционни размери до 176 × 81 mm. Плоскостни ателектази вляво базално. Дясната хилусна сянка не е уголемена, лявата е проекционно припокрита. Диафрагмалните куполи са с резки, гладки очертания, а двата костодиафрагмални синуса са свободни. Сърдечно-съдовата сянка е срединна и неуголемена. НЗИС · медико-диагностична лаборатория 2201211067.</p><p>23.11.2026 · Предходна снимка за сравнение от 27.10.2026. Изразен нов плеврален излив вляво без изместване на медиастинума и двустранен интерстициален застой. Познатата сянка в лявото средно белодробно поле и порт-катетърът вдясно югуларно са без значима промяна. Вдясно е описана възможна малка интерлобарна течност при свободен десен костодиафрагмален синус.</p><p>26.11.2026 · Предходна снимка за сравнение от 23.11.2026. Застойните промени двустранно са напреднали, левият плеврален излив е намалял и е описан нов десен плеврален излив.</p><small>Изследванията от 23 и 26 ноември са от лаборатория 2201211093. Датите са посочени в полето „Дата на пробовземане“.</small></section><div id="events">
 
@@ -682,7 +1107,7 @@ CRRT е спряна на 29.11, кислородът — на 30.11. Изпис
 
 
 <details data-period="late" open=""><summary><span class="event-date">Обажданията на 112</span></summary><p> 112 е потърсен на 13.11 при температура, на 21.11 при първата дихателна криза и на 25.11 при третата криза. </p></details>
-</div><p><a href="izsledvania.html">Изследвания</a> · </p><p><a href="kazus-podrobno.html#records">Документи по случая · Турция, Сити и Токуда</a></p></section><section id="rt-review"><h2>На какво основание е възобновена лъчетерапията?</h2><div class="ks-scroll"><table><thead><tr><th scope="col">Фактор</th><th scope="col">Значение за оценката</th></tr></thead><tbody><tr><td>Тежко бъбречно увреждане</td><td>Контрол на течностите и електролитите</td></tr><tr><td>Тежка анемия</td><td>Намален пренос на кислород</td></tr><tr><td>Застойна сърдечна недостатъчност</td><td>Риск от белодробен застой</td></tr><tr><td>Повишен CRP</td><td>Възпаление с неуточнена причина</td></tr><tr><td>Временен диализен катетър</td><td>Риск от кървене и инфекция</td></tr><tr><td>Голям белодробен тумор</td><td>Ограничен дихателен резерв</td></tr><tr><td><strong>Плеврален излив</strong></td><td>Допълнително ограничаване на дишането</td></tr></tbody></table></div><p><a href="https://pubmed.ncbi.nlm.nih.gov/31965416/">Клинично проучване за лъчетерапия при хемодиализа</a></p><h3>Застойна сърдечна недостатъчност · I50.0</h3><p>Диагнозата е вписана в октомврийската епикриза. Има ли ехокардиография и кардиологична консултация от този период? Как е оценена сърдечната функция преди възобновяването на лъчетерапията? Двустранният застой на 23.11 и прогресията му на 26.11 <strong>поставят въпроса за обемно претоварване при сърдечно и бъбречно увреждане. По сведения на семейството лекарите са обсъждали и основното туморно заболяване.</strong></p></section><section id="return-25"><h2>25.11 · изпращане вкъщи и повторен прием</h2><p>По семейни сведения пациентът е изпратен вкъщи с нужда от кислород и пропусната планирана диализа. След нов пристъп на задух е приет отново същата вечер.</p><div class="ks-scroll"><table><thead><tr><th scope="col">Обстоятелство</th><th scope="col">Въпрос към екипа</th></tr></thead><tbody><tr><td>Кислородна потребност</td><td>Как са оценени сатурацията и стабилността за домашни условия?</td></tr><tr><td>Пропусната диализа</td><td>Била ли е осигурена друга процедура?</td></tr><tr><td>Бъбречно увреждане</td><td>Какви са били балансът и електролитите?</td></tr><tr><td>Съобщена плеврална процедура</td><td>Има ли протокол за процедурата и последваща образна оценка?</td></tr><tr><td>Повторен прием</td><td>Каква причина е описана за вечерното влошаване?</td></tr></tbody></table></div><p>Контролна рентгенография е документирана на 26.11. За преценката при изпращането вкъщи е важно дали е имало и по-ранен контрол на 25.11.</p></section><section class="renal-review"><h2>28.11.2026 · Ехографска находка за уточняване</h2><p>Близките съобщават за течност вдясно и ехографска промяна на бъбрек. Оригиналният протокол за находката липсва. По сведения на семейството последващата ехография в Токуда не е потвърдила съобщената „деформация“. </p>За нефрологичната оценка са нужни ехографският протокол, данните за катетъра, микробиологията и приложените антибиотици. КТ на бъбреците от юни и септември</section><section id="open-questions"><h2>Най-съществените въпроси</h2><ol><li>На какво основание е вписана хронична бъбречна недостатъчност на 02.11?</li><li>Как е оценена безопасността при възобновяването на лъчетерапията?</li><li>Как са проследявани водният баланс, сърдечната недостатъчност и плевралните изливи?</li><li>Резултати от оценката след плевралната процедура, протокол за евакуирания обем и налични анализи на течността, трансфузионен протокол и резултати от повторния прием.\</li></ol></section></section><section id="delay-review"><h2>Забавяне и последици</h2><p><strong>Допуснато ли е забавяне на необходимо изследване, лечение или прием? Ако да, допринесло ли е за последващото влошаване?</strong></p><dl><dt>18–24.11 · Кръвопреливане</dt><dd>По уточнение на семейството на 18.11 е планирано кръвопреливане, а близките съобщават за преливане през нощта на 23 срещу 24.11. Кога са направени назначението и самото преливане? Как е проследен Hb през интервала?</dd><dt>21–24.11 · Плеврален излив</dt><dd>Близките съобщават, че на 21.11 е обсъден дренаж и е отложен за работен ден. Как са проследявани дишането и изливът дотогава? За първия престой в реанимация и за съобщеното източване липсват потвърждаващи протоколи в предоставеното досие.</dd><dt>23–26.11 · Диализа</dt><dd>По семейни сведения диализата на 23.11 е прекъсната, следващата е планирана за 25.11, но пациентът не стига до нея. На 26.11 в реанимацията е започната продължителна диализа. Защо е избрана датата 25.11, защо процедурата е пропусната и как са контролирани течностите и електролитите до 26.11?</dd></dl></section>
+</div><p><a href="izsledvania.html">Изследвания</a> · </p><p><a href="kazus-podrobno.html#records">Документи по случая · Турция, Сити и Токуда</a></p></section><section id="rt-review"><h2>На какво основание е възобновена лъчетерапията?</h2><div class="ks-scroll"><table><thead><tr><th scope="col">Фактор</th><th scope="col">Значение за оценката</th></tr></thead><tbody><tr><td>Тежко бъбречно увреждане</td><td>Контрол на течностите и електролитите</td></tr><tr><td>Тежка анемия</td><td>Намален пренос на кислород</td></tr><tr><td>Застойна сърдечна недостатъчност</td><td>Риск от белодробен застой</td></tr><tr><td>Повишен CRP</td><td>Възпаление с неуточнена причина</td></tr><tr><td>Временен диализен катетър</td><td>Риск от кървене и инфекция</td></tr><tr><td>Голям белодробен тумор</td><td>Ограничен дихателен резерв</td></tr><tr><td><strong>Плеврален излив</strong></td><td>Допълнително ограничаване на дишането</td></tr></tbody></table></div><p><a href="https://pubmed.ncbi.nlm.nih.gov/31965416/">Клинично проучване за лъчетерапия при хемодиализа</a></p><h3>Застойна сърдечна недостатъчност · I50.0</h3><p>Диагнозата е вписана в октомврийската епикриза. Има ли ехокардиография и кардиологична консултация от този период? Как е оценена сърдечната функция преди възобновяването на лъчетерапията? Двустранният застой на 23.11 и прогресията му на 26.11 <strong>поставят въпроса за обемно претоварване при сърдечно и бъбречно увреждане. По сведения на семейството лекарите са обсъждали и основното туморно заболяване.</strong></p></section><section id="return-25"><h2>25.11 · изпращане вкъщи и повторен прием</h2><p>По семейни сведения пациентът е изпратен вкъщи с нужда от кислород и пропусната планирана диализа. След нов пристъп на задух е приет отново същата вечер.</p><div class="ks-scroll"><table><thead><tr><th scope="col">Обстоятелство</th><th scope="col">Въпрос към екипа</th></tr></thead><tbody><tr><td>Кислородна потребност</td><td>Как са оценени сатурацията и стабилността за домашни условия?</td></tr><tr><td>Пропусната диализа</td><td>Била ли е осигурена друга процедура?</td></tr><tr><td>Бъбречно увреждане</td><td>Какви са били балансът и електролитите?</td></tr><tr><td>Съобщена плеврална процедура</td><td>Има ли протокол за процедурата и последваща образна оценка?</td></tr><tr><td>Повторен прием</td><td>Каква причина е описана за вечерното влошаване?</td></tr></tbody></table></div><p>Контролна рентгенография е документирана на 26.11. За преценката при изпращането вкъщи е важно дали е имало и по-ранен контрол на 25.11.</p></section><section class="renal-review"><h2>28.11.2026 · Ехографска находка за уточняване</h2><p>Близките съобщават за течност вдясно и ехографска промяна на бъбрек. Оригиналният протокол за находката липсва. По сведения на семейството последващата ехография в Токуда не е потвърдила съобщената „деформация“. </p>За нефрологичната оценка са нужни ехографският протокол, данните за катетъра, микробиологията и приложените антибиотици. КТ на бъбреците от юни и септември</section><section id="open-questions"><h2>Най-съществените въпроси</h2><ol><li>На какво основание е вписана хронична бъбречна недостатъчност на 02.11?</li><li>Как е оценена безопасността при възобновяването на лъчетерапията?</li><li>Как са проследявани водният баланс, сърдечната недостатъчност и плевралните изливи?</li><li>Резултати от оценката след плевралната процедура, протокол за евакуирания обем и налични анализи на течността, трансфузионен протокол и резултати от повторния прием.\</li></ol></section></section>
 
 
 
@@ -698,4 +1123,7 @@ CRRT е спряна на 29.11, кислородът — на 30.11. Изпис
 
 
 <footer class="dossier-footer">Поверително медицинско досие · 2026 г.<br>Предназначено за медицинско проследяване и консултации със специалисти.</footer><script>(()=>{const m=document.querySelector('#dossier-menu>details');const q=matchMedia('(max-width:800px)');const resize=()=>{m.open=!q.matches};resize();q.addEventListener('change',resize)})();</script>
+
+
+
 </body></html>
