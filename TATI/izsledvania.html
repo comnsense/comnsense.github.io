@@ -558,7 +558,6 @@ document.getElementById('csv').onchange=async e=>{
   catch(error){syncStatus.textContent=error.message;}finally{e.target.value='';}
 };
 
-
 const publicHeaders = [
   'Дата',
   'Вид',
@@ -578,6 +577,54 @@ const publicBook =
 const appsScriptUrl =
   'https://script.google.com/macros/s/AKfycbwoJt0HlACuuByAZDPJWnvK8CBRqgb3EBAFxaoBUWFE_eOIXCQqZ4bjTuUZecT7LQzk/exec';
 
+function loadJSONP() {
+
+  return new Promise((resolve, reject) => {
+
+    const callback =
+      'labCallback_' +
+      Date.now() +
+      '_' +
+      Math.random().toString(36).slice(2);
+
+    const script = document.createElement('script');
+
+    let timer;
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[callback];
+      script.remove();
+    }
+
+    window[callback] = function(data) {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error('Apps Script е недостъпен.'));
+    };
+
+    const url = new URL(appsScriptUrl);
+
+    url.searchParams.set('action', 'publicLabs');
+    url.searchParams.set('callback', callback);
+    url.searchParams.set('_', Date.now());
+
+    script.src = url.toString();
+
+    timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Изтече времето за зареждане.'));
+    }, 20000);
+
+    document.head.appendChild(script);
+
+  });
+}
+
 async function syncSheets() {
 
   if (refresh.disabled) return;
@@ -587,25 +634,11 @@ async function syncSheets() {
   syncStatus.textContent =
     'Обновяване от Google Sheets…';
 
+  syncStatus.style.color = '';
+
   try {
 
-    const url = new URL(appsScriptUrl);
-
-    url.searchParams.set('action', 'publicLabs');
-
-    const response = await fetch(url.toString(), {
-      method: 'GET',
-      mode: 'cors',
-      credentials: 'omit',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(20000)
-    });
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
-
-    const snapshot = await response.json();
+    const snapshot = await loadJSONP();
 
     if (snapshot.status === 'ERROR') {
       throw new Error(snapshot.message);
@@ -626,10 +659,7 @@ async function syncSheets() {
     }
 
     const names = grid[0].map(value =>
-      String(value)
-        .replace(/\u00a0/g, ' ')
-        .trim()
-        .toLowerCase()
+      String(value).trim().toLowerCase()
     );
 
     const missing = publicHeaders.filter(header =>
