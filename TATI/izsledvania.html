@@ -558,38 +558,170 @@ document.getElementById('csv').onchange=async e=>{
   catch(error){syncStatus.textContent=error.message;}finally{e.target.value='';}
 };
 
-const publicHeaders = ["№ Запис", "Дата", "Вид", "Показател", "Резултат", "Единица", "Референтни стойности", "НОРМА", "норма MIN-", "норма MAX", "Източник", "Бележка", "Локация", "№ Резултат"];
-const publicBook = '1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0';
+
+const publicHeaders = [
+  'Дата',
+  'Вид',
+  'Показател',
+  'Резултат',
+  'Единица',
+  'Референтни стойности',
+  'Оценка',
+  'Източник',
+  'Бележка',
+  'Локация'
+];
+
+const publicBook =
+  '1bHzrtSAMH7HkzC_iyKI6jIMBp1zlekeuqEHyISLPPl0';
+
+const appsScriptUrl =
+  'https://script.google.com/macros/s/AKfycbwoJt0HlACuuByAZDPJWnvK8CBRqgb3EBAFxaoBUWFE_eOIXCQqZ4bjTuUZecT7LQzk/exec';
+
 async function syncSheets() {
-  if(refresh.disabled)return;
-  refresh.disabled=true;
-  const prior=syncStatus.textContent;
-  syncStatus.textContent='Проверка за нови резултати…';
-  const csvUrl=document.querySelector('#manual-import a').href;
-  const sources=[endpoint.value+'?action=publicLabs',csvUrl];
+
+  if (refresh.disabled) return;
+
+  refresh.disabled = true;
+
+  syncStatus.textContent =
+    'Обновяване от Google Sheets…';
+
   try {
-    for(const [index,url] of sources.entries()){
-      try {
-        const response=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000)});
-        if(!response.ok)continue;
-        let grid;
-        if(index===0){
-          const snapshot=await response.json();
-          if(snapshot.bookId!==publicBook || snapshot.sheetName!=='Изследвания')continue;
-          grid=snapshot.grid;
-        }else grid=parseGrid(await response.text(),',');
-        const names=grid[0].map(x=>String(x).trim().toLowerCase());
-        if(!publicHeaders.every(x=>names.includes(x.toLowerCase())))continue;
-        apply(grid,'Обновено от Google Sheets · Изследвания');
-        return;
-      }catch{}
+
+    const url = new URL(appsScriptUrl);
+
+    url.searchParams.set('action', 'publicLabs');
+
+    const response = await fetch(url.toString(), {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(20000)
+    });
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
     }
-    const last=prior.split(' · Синхронизацията')[0];
-    syncStatus.textContent=last+' · Синхронизацията е недостъпна. Показани са последните заредени данни.';
-  }finally{refresh.disabled=false;}
+
+    const snapshot = await response.json();
+
+    if (snapshot.status === 'ERROR') {
+      throw new Error(snapshot.message);
+    }
+
+    if (snapshot.bookId !== publicBook) {
+      throw new Error('Неправилен Google Sheets файл.');
+    }
+
+    if (snapshot.sheetName !== 'Изследвания') {
+      throw new Error('Неправилен лист.');
+    }
+
+    const grid = snapshot.grid;
+
+    if (!Array.isArray(grid) || !grid.length) {
+      throw new Error('Липсват данни.');
+    }
+
+    const names = grid[0].map(value =>
+      String(value)
+        .replace(/\u00a0/g, ' ')
+        .trim()
+        .toLowerCase()
+    );
+
+    const missing = publicHeaders.filter(header =>
+      !names.includes(header.toLowerCase())
+    );
+
+    if (missing.length) {
+      throw new Error(
+        'Липсващи колони: ' + missing.join(', ')
+      );
+    }
+
+    apply(
+      grid,
+      'Обновено от Google Sheets · Изследвания'
+    );
+
+    syncStatus.textContent =
+      'Обновено успешно · ' +
+      (grid.length - 1) +
+      ' резултата · ' +
+      new Date().toLocaleString('bg-BG');
+
+    syncStatus.style.color = '#15803d';
+
+  } catch (error) {
+
+    console.error('Google Sheets:', error);
+
+    syncStatus.textContent =
+      'Синхронизацията е недостъпна: ' +
+      error.message +
+      '. Показани са последните заредени данни.';
+
+    syncStatus.style.color = '#b91c1c';
+
+  } finally {
+
+    refresh.disabled = false;
+
+  }
 }
-refresh.onclick=syncSheets;
+
+refresh.onclick = syncSheets;
+
+const manualImport =
+  document.getElementById('manual-import');
+
+if (manualImport) {
+  manualImport.style.display = 'none';
+}
+
 renderRows();
+
 syncSheets();
-setInterval(()=>{if(!document.hidden)syncSheets()},60000);
-</script><script>const dossierMenu=document.querySelector('#dossier-menu>details');const narrowMenu=matchMedia('(max-width:800px)');function fitMenu(){dossierMenu.open=!narrowMenu.matches}fitMenu();narrowMenu.addEventListener('change',fitMenu);</script><footer class="dossier-footer">Поверително медицинско досие · 2026 г.<br>Предназначено за медицинско проследяване и консултации със специалисти.</footer><script>(()=>{const m=document.querySelector('#dossier-menu>details');const q=matchMedia('(max-width:800px)');const resize=()=>{m.open=!q.matches};resize();q.addEventListener('change',resize)})();</script></body></html>
+
+setInterval(() => {
+  if (!document.hidden) {
+    syncSheets();
+  }
+}, 60000);
+
+</script>
+
+<script>
+(() => {
+
+  const menu =
+    document.querySelector('#dossier-menu > details');
+
+  const media =
+    matchMedia('(max-width:800px)');
+
+  function resize() {
+    if (menu) {
+      menu.open = !media.matches;
+    }
+  }
+
+  resize();
+
+  media.addEventListener('change', resize);
+
+})();
+</script>
+
+<footer class="dossier-footer">
+  Медицинско досие · 2026 г.
+  <br>
+  Предназначено за медицинско проследяване
+  и консултации със специалисти.
+</footer>
+
+</body>
+</html>
