@@ -571,433 +571,1180 @@ body>footer.dossier-footer{padding:16px 12px 26px;text-align:center;background:#
 </section>
 </header>
 
-<main>
-<section class="last" id="current-status"><section id="plan"><h2>Токуда 02-05.12
-</h2><ol></ol> 
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Клиничен казус · Медицинско досие</title>
-
 <style>
-:root {
-    --sidebar: 250px;
-    --navy: #12384a;
-    --teal: #066c60;
-    --background: #edf2f3;
-    --text: #193246;
-    --muted: #526673;
-    --border: #cedfdd;
-    --red: #a11823;
+.tokuda-report {
+    --border: #dce2e9;
+    --muted: #64748b;
+    --danger: #b91c1c;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    background: #fff;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 24px;
+    line-height: 1.65;
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-    margin: 0;
-    padding-left: var(--sidebar);
-    font: 16px/1.6 system-ui, sans-serif;
-    color: var(--text);
-    background: var(--background);
+.tokuda-report * {
+    box-sizing: border-box;
 }
 
-/* Странично меню */
-
-.side {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: var(--sidebar);
-    background: var(--navy);
-    color: white;
-    padding: 28px 16px;
-    overflow-y: auto;
-    z-index: 100;
+.tokuda-report h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
 }
 
-.side strong {
-    display: block;
-    font-size: 20px;
-    padding: 0 12px;
+.tokuda-report h3 {
+    font-size: 19px;
+    margin: 30px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tokuda-report .subtitle {
+    color: var(--muted);
+    font-size: 14px;
     margin-bottom: 24px;
 }
 
-.side a {
-    display: block;
-    color: #dce9ed;
-    text-decoration: none;
-    padding: 12px;
-    border-radius: 7px;
-    margin: 5px 0;
-    font-size: 14px;
-    transition: background .2s;
-}
-
-.side a:hover,
-.side a.current {
-    background: #176d70;
-    color: white;
-}
-
-.side small {
-    display: block;
-    color: #a9c9ce;
-    font-size: 11px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin: 26px 12px 8px;
-}
-
-.side hr {
-    border: 0;
-    border-top: 1px solid #ffffff25;
-    margin: 20px 12px;
-}
-
-/* Заглавна част */
-
-header {
-    background: linear-gradient(115deg, #12374b, #145e61);
-    color: white;
-    padding: 42px 5%;
-    border-bottom: 4px solid #76b9ae;
-}
-
-header small {
-    color: #b9dfd9;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-h1 {
-    margin: 8px 0 12px;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-}
-
-header p {
-    margin: 0;
-    color: #d8e9eb;
-    max-width: 750px;
-}
-
-/* Основно съдържание */
-
-main {
-    max-width: 1240px;
-    margin: auto;
-    padding: 28px;
-}
-
-section {
-    background: white;
+.tokuda-report .table-wrap {
+    overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 18px #133e4e08;
+    border-radius: 8px;
 }
 
-h2 {
-    color: var(--navy);
-    font-size: 23px;
-    margin: 0 0 18px;
-}
-
-h3 {
-    margin: 0 0 8px;
-    font-size: 17px;
-}
-
-p { margin: 0 0 12px; }
-
-a { color: var(--teal); }
-
-.muted { color: var(--muted); }
-
-/* Основни етапи */
-
-.phases {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-bottom: 22px;
-}
-
-.phase {
-    background: white;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--teal);
-    border-radius: 10px;
-    padding: 20px;
-}
-
-.phase small {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.phase h3 {
-    color: var(--navy);
-    margin-top: 8px;
-}
-
-.phase p {
+.tokuda-report table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 14px;
-    margin-bottom: 0;
 }
 
-.phase.critical {
-    border-top-color: var(--red);
+.tokuda-report th {
+    background: #eef2f6;
+    text-align: left;
+    padding: 14px;
+    color: #334155;
 }
 
-.phase.critical h3 {
-    color: var(--red);
+.tokuda-report td {
+    padding: 14px;
+    vertical-align: top;
+    border-top: 1px solid var(--border);
 }
 
-/* Хронология */
-
-.timeline {
-    border-left: 3px solid #b8d4d5;
-    padding-left: 24px;
-    margin-left: 6px;
+.tokuda-report tbody tr:nth-child(even) {
+    background: #f8fafc;
 }
 
-.event {
+.tokuda-report .comparison td:first-child {
+    width: 40%;
+    font-weight: 600;
+}
+
+.tokuda-report .critical-text {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.tokuda-report .notice {
+    background: #fff1f2;
+    border-left: 4px solid #dc2626;
+    padding: 16px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.tokuda-report .timeline {
+    margin: 20px 0;
+    padding-left: 18px;
+    border-left: 2px solid #cbd5e1;
+}
+
+.tokuda-report .event {
     position: relative;
-    padding: 0 0 22px;
+    margin: 0 0 20px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
-.event:last-child {
-    padding-bottom: 0;
-}
-
-.event::before {
+.tokuda-report .event::before {
     content: "";
     position: absolute;
-    left: -31px;
-    top: 6px;
-    width: 11px;
-    height: 11px;
-    background: var(--teal);
-    border: 2px solid white;
+    top: 24px;
+    left: -25px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
+    background: #64748b;
+    border: 2px solid white;
 }
 
-.date {
+.tokuda-report .event.critical {
+    background: #fff1f2;
+    border-color: #fecaca;
+}
+
+.tokuda-report .event.critical::before {
+    background: #dc2626;
+}
+
+.tokuda-report .event-date {
     font-size: 13px;
     font-weight: 700;
-    color: var(--teal);
-    margin-bottom: 4px;
-}
-
-.event p {
     color: var(--muted);
-    font-size: 14px;
+    margin-bottom: 5px;
 }
 
-.event.critical::before {
-    background: var(--red);
+.tokuda-report .event-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
-.event.critical .date,
-.event.critical h3 {
-    color: var(--red);
+.tokuda-report .critical .event-title {
+    color: var(--danger);
 }
 
-/* Бележки */
-
-.note {
-    border-left: 4px solid var(--teal);
-    background: #edf6f4;
-    padding: 15px 18px;
-    border-radius: 5px;
-    font-size: 14px;
-}
-
-footer {
-    color: var(--muted);
+.tokuda-report .source {
     font-size: 12px;
-    padding: 12px 28px 28px;
-    text-align: center;
+    color: var(--muted);
+    margin-top: 12px;
 }
 
-/* Мобилна версия */
+.tokuda-report ul {
+    padding-left: 22px;
+    margin: 10px 0;
+}
 
-@media (max-width: 760px) {
-    body { padding-left: 0; }
+.tokuda-report li {
+    margin-bottom: 6px;
+}
 
-    .side {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        padding: 8px 12px;
-        max-height: 35vh;
+.tokuda-report .document-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.tokuda-report .document-list input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    accent-color: #15803d;
+}
+
+.tokuda-report .document-list input:checked + span {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.tokuda-report .progress-track {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.tokuda-report .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #15803d;
+    transition: width .25s;
+}
+
+.tokuda-report .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tokuda-report .reset-btn {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.tokuda-report .footnote {
+    margin-top: 24px;
+    padding: 14px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #475569;
+}
+
+@media (max-width: 600px) {
+    .tokuda-report {
+        padding: 14px;
+        margin: 10px 0;
     }
 
-    .side strong,
-    .side small,
-    .side hr {
-        display: none;
+    .tokuda-report h2 {
+        font-size: 20px;
     }
 
-    .side nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 3px;
+    .tokuda-report h3 {
+        font-size: 17px;
     }
 
-    .side a {
-        padding: 7px 9px;
-        margin: 0;
-        font-size: 12px;
+    .tokuda-report td,
+    .tokuda-report th {
+        padding: 10px;
+        font-size: 13px;
     }
 
-    header { padding: 26px 18px; }
-    main { padding: 14px; }
-    section { padding: 18px; }
+    .tokuda-report .event {
+        padding: 12px;
+    }
+
+    .tokuda-report .medications {
+        min-width: 450px;
+    }
 }
 
 @media print {
-    .side { display: none; }
-    body { padding: 0; background: white; }
-    header { background: white; color: black; }
-    header p, header small { color: black; }
-    section, .phase { box-shadow: none; }
-    .event, .phase { break-inside: avoid; }
+    .tokuda-report {
+        border: none;
+        padding: 0;
+    }
+
+    .tokuda-report .event,
+    .tokuda-report tr {
+        break-inside: avoid;
+    }
+
+    .tokuda-report .reset-btn {
+        display: none;
+    }
+}
+</style><article class="tokuda-report" id="tokuda-02120512">
+
+    
+
+    
+
+    <section>
+        <h3>Токуда · Съдова хирургия 
+            02.12.2026 – 05.12.2026 </h3> 
+            Анализ на окончателната епикриза · ИЗ № 45712
+        
+
+        <div class="table-wrap">
+            <table class="comparison">
+                <thead>
+                    <tr>
+                        <th>Епикриза от 05.12</th>
+                        <th>Информация от семейството / анализ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>„Без настъпили усложнения.“</td>
+                        <td class="critical-text">
+                            Задух след поставяне на Пермкат,
+                            кръвно над 200 mmHg и преместване
+                            в реанимация.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            „Липсва медицински риск при
+                            изписване на пациента.“
+                        </td>
+                        <td class="critical-text">
+                            Дихателна криза предходната вечер
+                            и съмнение за пневмоторакс или
+                            плеврален излив.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>„Работеща съдова реконструкция.“</td>
+                        <td>
+                            Липсва информация за актуалното
+                            състояние на белите дробове
+                            в предоставения текст.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>„С подобрение.“</td>
+                        <td>
+                            В предоставения текст няма
+                            обективни показатели за дихателното
+                            състояние при изписване.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Не е необходимо продължително
+                            лечение/наблюдение.
+                        </td>
+                        <td>
+                            Пациентът е на хемодиализа,
+                            с онкологично заболяване и
+                            скорошна дихателна недостатъчност.
+                            Необходимо е уточнение за обхвата
+                            на тази препоръка.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Не е необходим придружител.</td>
+                        <td>
+                            Предходната вечер по сведения
+                            на семейството пациентът е бил
+                            преместен в реанимация.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notice">
+            <strong>Важно:</strong>
+            Работещата съдова реконструкция сама по себе си
+            не доказва липсата на белодробни усложнения
+            или общ медицински риск.
+        </div>
+    </section>
+
+    <!-- 2. ХРОНОЛОГИЯ -->
+
+    <section>
+        <h3>2. Хронология на събитията</h3>
+
+        <div class="timeline">
+
+            <div class="event">
+                <div class="event-date">02.12.2026</div>
+
+                <div class="event-title">
+                    14:20 ч. – прием в Токуда
+                </div>
+
+                <p>Клиника по съдова хирургия.</p>
+
+                <ul>
+                    <li>Оток на десния горен крайник.</li>
+                    <li>
+                        Забавен кръвоток в дясната
+                        подключична вена.
+                    </li>
+                    <li>
+                        Съмнение за компресия или тромбоза.
+                    </li>
+                    <li>Кръвно налягане 160/90 mmHg.</li>
+                    <li>Запазена собствена диуреза.</li>
+                </ul>
+
+                <div class="source">
+                    Източник: окончателна епикриза от 05.12.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">04.12.2026</div>
+
+                <div class="event-title">
+                    Оперативна интервенция
+                </div>
+
+                <p>
+                    Интервенция върху дясната подключична
+                    вена и имплантиране на постоянен
+                    диализен катетър GlidePath 19 cm
+                    през дясната югуларна вена.
+                </p>
+
+                <div class="source">
+                    Източник: окончателна епикриза от 05.12.
+                </div>
+            </div>
+
+            <div class="event critical">
+                <div class="event-date">
+                    04.12.2026 · Вечерта
+                </div>
+
+                <div class="event-title">
+                    Дихателна криза – важно събитие
+                </div>
+
+                <strong>По информация на семейството:</strong>
+
+                <ul>
+                    <li>
+                        Задух след поставянето на катетъра.
+                    </li>
+                    <li>
+                        <strong>
+                            Систолно кръвно налягане
+                            над 200 mmHg.
+                        </strong>
+                    </li>
+                    <li>Преместване в реанимация.</li>
+                    <li>
+                        Очаквана консултация с гръден хирург.
+                    </li>
+                    <li>
+                        Съмнение за пневмоторакс или
+                        плеврален излив.
+                    </li>
+                </ul>
+
+                <div class="source">
+                    Източник: сведения на семейството.
+                    Необходимо документално потвърждение.
+                </div>
+            </div>
+
+            <div class="event critical">
+                <div class="event-date">05.12.2026</div>
+
+                <div class="event-title">
+                    Хемодиализа
+                </div>
+
+                <p>
+                    По сведения на семейството преди
+                    диализата не е проведена очакваната
+                    консултация с гръден хирург.
+                </p>
+
+                <p>
+                    Необходимо е да се установи дали
+                    консултацията е проведена след
+                    диализата и преди изписването.
+                </p>
+
+                <div class="source">
+                    Източник: сведения на семейството.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-date">05.12.2026</div>
+
+                <div class="event-title">
+                    16:30 ч. – изписване
+                </div>
+
+                <p>
+                    Окончателна епикриза с посочена
+                    липса на усложнения и медицински
+                    риск при дехоспитализация.
+                </p>
+
+                <div class="source">
+                    Източник: окончателна епикриза от 05.12.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. МЕДИКАМЕНТИ -->
+
+    <section>
+        <h3>3. Промяна на медикаментозната терапия</h3>
+
+        <div class="table-wrap">
+            <table class="medications">
+                <thead>
+                    <tr>
+                        <th>Медикамент</th>
+                        <th>При прием</th>
+                        <th>При изписване</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td><strong>Норваск 5 mg</strong></td>
+                        <td>При нужда</td>
+                        <td class="critical-text">
+                            2 × 1 дневно
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Моксогамма 0,3 mg</strong></td>
+                        <td>Не е посочен</td>
+                        <td>
+                            При АН над 140/90,
+                            с възможност за двукратен прием
+                            според епикризата.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Доксазозин 4 mg</strong></td>
+                        <td>Не е посочен</td>
+                        <td>
+                            При неповлияване от предписаната
+                            терапия, с титриране.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Фурантрил 40 mg</strong></td>
+                        <td>1 сутрин</td>
+                        <td>1 сутрин</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+
+        
+    </section>
+
+    <!-- 4. НЕОБХОДИМИ ДОКУМЕНТИ -->
+
+    <section>
+        <h3>4. Документи и информация за изискване от Токуда</h3>
+
+        <div class="progress-info">
+            <span>Получени документи</span>
+            <strong id="tokuda-progress-count">0 / 10</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="tokuda-progress-fill"></div>
+        </div>
+
+        <div class="document-list" id="tokuda-documents">
+
+            <label>
+                <input type="checkbox" data-doc="1">
+                <span>
+                    Рентгеновата снимка и разчитането ѝ
+                    от 04.12 след поставяне на Пермкат.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="2">
+                <span>
+                    Контролна образна диагностика от 05.12,
+                    ако е извършена.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="3">
+                <span>Оперативния протокол от 04.12.</span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="4">
+                <span>Анестезиологичния протокол.</span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="5">
+                <span>
+                    Документацията от реанимацията
+                    на 04–05.12.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="6">
+                <span>
+                    Консултацията с гръден хирург,
+                    ако е проведена, с дата и час.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="7">
+                <span>
+                    Документацията от хемодиализата
+                    на 05.12, включително количеството
+                    отстранени течности.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="8">
+                <span>
+                    Стойностите на кръвното налягане,
+                    сатурацията и кислородните потребности
+                    преди изписване.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="9">
+                <span>
+                    Писмено медицинско обяснение за
+                    причината за дихателната криза и
+                    оценката на риска при изписване.
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" data-doc="10">
+                <span>
+                    Допълнение или корекция на епикризата,
+                    ако съществени събития не са отразени.
+                </span>
+            </label>
+
+        </div>
+
+        
+    </section>
+
+    <!-- ОСНОВЕН ВЪПРОС -->
+
+    <div class="notice">
+        <strong>Приоритетен въпрос за проверка</strong>
+
+        <p>
+            Как е диагностицирана и овладяна дихателната
+            криза след поставянето на постоянния диализен
+            катетър на 04.12.2026 г. и на какви обективни
+            медицински показатели се основава решението
+            за изписване на 05.12.2026 г.?
+        </p>
+
+        <p>
+            Изключен ли е пневмоторакс, оценен ли е
+            плевралният излив и установена ли е липса
+            на необходимост от плеврален дренаж?
+        </p>
+    </div>
+
+    <div class="footnote">
+        <strong>Източници:</strong><br>
+        Окончателна епикриза от Клиника по съдова
+        хирургия, Токуда, 05.12.2026 г. и сведения
+        на пациента и семейството.
+
+        <br></div>
+
+</article> 
+<style>
+.tokuda-request {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 28px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #dce2e9;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.tokuda-request h2 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.tokuda-request .request-date {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.tokuda-request .recipient {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.tokuda-request .subject {
+    background: #f1f5f9;
+    border-left: 4px solid #475569;
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 5px;
+}
+
+.tokuda-request .critical {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+    padding: 16px;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+.tokuda-request .questions {
+    padding-left: 25px;
+}
+
+.tokuda-request .questions li {
+    padding: 12px 5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tokuda-request .request-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.tokuda-request .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tokuda-request button {
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tokuda-request button:hover {
+    background: #1e293b;
+}
+
+@media (max-width: 600px) {
+    .tokuda-request {
+        padding: 16px;
+        margin: 12px 0;
+    }
+
+    .tokuda-request h2 {
+        font-size: 20px;
+    }
+}
+
+@media print {
+    .tokuda-request .actions {
+        display: none;
+    }
 }
 </style>
-<style></style><style>#key-events{border-top:4px solid #913a50}#key-events .critical,#key-events .critical h3,#key-events .critical .date{color:#832d46}#key-events .critical:before{background:#913a50}</style>
 
+<article class="tokuda-request" id="tokuda-request">
 
+    
 
-<section id="lab-results" style="max-width:1180px;margin:20px auto 0;padding:0 28px;">
-  <h2 style="color:#12384a;font-size:23px;margin:0 0 16px;">Какво показват изследванията</h2>
-  <div class="scroll">
-    <table style="width:100%;border-collapse:collapse;">
-      <thead>
-        <tr style="background:#edf6f4;">
-          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">Показател</th>
-          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">01.12, реанимация</th>
-          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">02.12, Токуда</th>
-          <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #cedfdd;color:#12384a;">04.12, Токуда</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Креатинин, µmol/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">342</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">364,1</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">407,5</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Урея, mmol/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">13,6</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">13,8</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">15,4</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Хемоглобин, g/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">78</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">98</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">CRP, mg/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">95,8</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">92,2</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Албумин, g/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">26</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">36,1</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">Калий, mmol/L</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">—</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">4,1</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #dae4e2;vertical-align:top;">4,4</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-<section id="doctors-roles" style="max-width:1180px;margin:20px auto 0;padding:0 28px;">
-  <h2 style="color:#12384a;font-size:23px;margin:0 0 16px;">Лекарски екип </h2>
-  <dl style="margin:0;">
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Проф. д-р Васил Йорданов Червенков</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Съдов хирург от оперативния екип, посочен и като началник на клиниката.</dd>
+    <div id="tokuda-letter-content">
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Борис Николаев Илчев</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Съдов хирург от оперативния екип и лекарят, изготвил епикризата.</dd>
+        <div class="recipient">
+            ДО РЪКОВОДСТВОТО НА<br>
+            АДЖИБАДЕМ СИТИ КЛИНИК УМБАЛ ТОКУДА
+        </div>
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Соня Илчева</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Анестезиолог от оперативния екип.</dd>
+        <div class="subject">
+            <strong>Относно:</strong>
+            Неотразени медицински събития и оценка
+            на риска при изписване на
+            Свилен Йосифов Събев на 05.12.2026 г.,
+            ИЗ № 45712
+        </div>
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Джулия Ивайлова Хаджиева</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Кардиолог. Описва кризата на 04.12, повлияването след Хлофазолин и плана при продължаващ задух.</dd>
+        <p>
+            На 04.12.2026 г., след оперативна
+            интервенция и поставяне на постоянен
+            диализен катетър, пациентът получи
+            дихателна криза, придружена от
+            повишаване на систолното артериално
+            налягане <strong>над 200 mmHg</strong>,
+            и беше преместен в реанимация.
+        </p>
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Проф. д-р Цветан Раднев Минчев</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Гръден хирург. На 05.12 преценява, че левият излив е за проследяване.</dd>
+        <p>
+            Семейството беше уведомено, че се очаква
+            консултация с гръден хирург.
+        </p>
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Иван В. Плачков</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Подписал по-ранното рентгеново описание.</dd>
+        <p>
+            На 05.12.2026 г. пациентът беше изписан,
+            като в окончателната епикриза е посочено:
+        </p>
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">Д-р Калояна В. Калева</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Подписала рентгеновото описание от 04.12, в което са отчетени увеличеният ляв излив и двустранният застой.</dd>
-  </dl>
-</section><dl style="margin:0;">
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">02.12</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Приет е заради оток на дясната ръка. Доплерът показва забавен кръвоток в дясната подключична вена, като са обсъдени притискане и тромбоза. Окончателната диагноза е „Притискане на вена“. Кръвното при приемане е 160/90.</dd>
+        <div class="critical">
+            <p>
+                <strong>
+                    „Без настъпили усложнения.“
+                </strong>
+            </p>
 
+            <p>
+                <strong>
+                    „Липсва медицински риск при
+                    изписване на пациента.“
+                </strong>
+            </p>
+        </div>
+
+        <p>
+            В предоставената ни информация не намираме
+            описание на дихателната криза, причината
+            за преместването в реанимация, резултатите
+            от очакваната консултация с гръден хирург
+            и обективните основания за оценката на
+            риска при изписване.
+        </p>
+
+        <h3>Въпроси, изискващи писмен отговор</h3>
+
+        <p>
+            Молим да ни бъде предоставен писмен
+            отговор на следните въпроси:
+        </p>
+
+        <ol class="questions">
+
+            <li>
+                Каква е установената причина за
+                дихателната криза на 04.12.2026 г.?
+            </li>
+
+            <li>
+                Установен ли е пневмоторакс,
+                плеврален излив или друго белодробно
+                усложнение след оперативната
+                интервенция?
+            </li>
+
+            <li>
+                Проведена ли е консултация с
+                гръден хирург, кога и с какво
+                заключение?
+            </li>
+
+            <li>
+                Извършена ли е контролна образна
+                диагностика след хемодиализата
+                на 05.12.2026 г.?
+            </li>
+
+            <li>
+                На какви обективни медицински
+                показатели се основава заключението
+                за липса на медицински риск
+                при изписване?
+            </li>
+
+            <li>
+                По каква причина дихателната криза
+                и преместването в реанимация не са
+                отразени в предоставения текст
+                на окончателната епикриза?
+            </li>
+
+        </ol>
+
+        <p>
+            Молим да ни бъде предоставено копие
+            от относимата медицинска документация
+            и при установяване на пропуски да бъде
+            изготвено необходимото допълнение
+            към епикризата.
+        </p>
+
+        <div class="request-footer">
+            <p>
+                <strong>Дата:</strong> 07.12.2026 г.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="actions">
  
-    
+<style>
+.rights-compact {
+    margin: 12px 0;
+    border: 1px solid #dce2e9;
+    border-radius: 6px;
+    overflow: hidden;
+    font: 14px/1.5 Arial, sans-serif;
+}
+
+.rights-compact summary {
+    padding: 10px 12px;
+    background: #f1f5f9;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rights-compact .content {
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.rights-compact table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.rights-compact th,
+.rights-compact td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.rights-compact th {
+    background: #f1f5f9;
+}
+
+.rights-compact .priority {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.rights-compact a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.rights-compact a:hover {
+    text-decoration: underline;
+}
+
+.rights-compact h4 {
+    margin: 12px 0 6px;
+}
+
+.rights-compact small {
+    color: #64748b;
+}
+</style>
+
+<details class="rights-compact" open="">
+
+    <summary>
+        Права на пациента и подаване на жалби
+    </summary>
+
+    <div class="content">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Институция</th>
+                    <th>Предмет</th>
+                    <th>Линк</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr class="priority">
+                    <td><strong>ИАМН</strong></td>
+                    <td>Медицински надзор</td>
+                    <td>
+                        <a href="https://iamn.bg/bg/reports-and-complaints" target="_blank" rel="noopener noreferrer">
+                            Жалба ↗
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>СРЗИ</td>
+                    <td>Пациентски права</td>
+                    <td>
+                        <a href="https://srzi.bg/" target="_blank" rel="noopener noreferrer">
+                            Сайт ↗
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>НЗОК / РЗОК</td>
+                    <td>Медицински дейности и документация</td>
+                    <td>
+                        <a href="https://www.nhif.bg/" target="_blank" rel="noopener noreferrer">
+                            Сайт ↗
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>МЗ</td>
+                    <td>Здравеопазване</td>
+                    <td>
+                        <a href="https://www.mh.government.bg/" target="_blank" rel="noopener noreferrer">
+                            Сайт ↗
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Омбудсман</td>
+                    <td>Защита на права</td>
+                    <td>
+                        <a href="https://www.ombudsman.bg/" target="_blank" rel="noopener noreferrer">
+                            Сайт ↗
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Нормативни основания</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Член</th>
+                    <th>Право / задължение</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Чл. 86, ал. 1, т. 3</td>
+                    <td>Качествена медицинска помощ</td>
+                </tr>
+                <tr>
+                    <td>Чл. 86, ал. 1, т. 4</td>
+                    <td>Допълнително медицинско становище</td>
+                </tr>
+                <tr>
+                    <td>Чл. 86, ал. 1, т. 8</td>
+                    <td>Информация за здравословното състояние</td>
+                </tr>
+                <tr>
+                    <td>Чл. 86, ал. 1, т. 10</td>
+                    <td>Безопасност на медицинските процедури</td>
+                </tr>
+                <tr>
+                    <td>Чл. 92</td>
+                    <td>Информиране на пациента</td>
+                </tr>
+                <tr>
+                    <td>Чл. 93</td>
+                    <td>Подаване на жалби</td>
+                </tr>
+                <tr>
+                    <td>Чл. 35 ЗЗО</td>
+                    <td>Права на здравноосигурените лица</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="https://lex.bg/laws/ldoc/2135489147" target="_blank" rel="noopener noreferrer">
+            Закон за здравето ↗
+        </a>
+
+        <p>
+            <small>
+                Основания за проверка, а не
+                документално установени нарушения.
+            </small>
+        </p>
+
+    </div>
+
+</details>
 
     
-    
 
-    
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Извършена е интервенция на дясната подключична вена и е поставен тунелиран катетър GlidePath 19 cm в дясната вътрешна яремна вена за хемодиализа. Точната оперативна находка е описана твърде кратко в епикризата, за да се установи дали е имало тромб и какво точно е направено по вената.</dd>
+    </div>
 
-<dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">		Кардиологът документира задух на фона на хипертонична криза, който се повлиява добре след Хлофазолин. При консултацията кръвното е 160/100, а сатурацията е 100% на кислород. Препоръчана е и отбременителна хемодиализа, ако симптомите не се повлияят от терапията. В текста няма потвърждение, че такава процедура е проведена за този епизод.
+    <p id="tokuda-copy-status" role="status" style="font-size:13px;color:#15803d;">
+    </p>
 
+</article>
 
-</dd><dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">	Спрямо снимката от 02.12 има увеличение на левия плеврален излив и двустранни застойни промени. Продължават да се виждат туморната формация и ателектазата вляво, тоест участък от белия дроб остава непълно разгънат.</dd>
+<script>
+(function () {
 
+    const article = document.getElementById(
+        "tokuda-request"
+    );
 
-<dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">		Гръдният хирург оценява левия излив като минимален и подходящ за проследяване, без показание за пункция или дренаж към момента на прегледа. При изписване доплерът показва работеща съдова реконструкция. Дадени са указания за продължаване на хемодиализата и два контролни прегледа по съдова хирургия.</dd>
+    if (!article) return;
 
-    
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Спрямо снимката от 02.12 има увеличение на левия плеврален излив и двустранни застойни промени. Продължават да се виждат туморната формация и ателектазата вляво, тоест участък от белия дроб остава непълно разгънат.</dd>
-  </dl> <p> При рязко покачване на кръвното може бързо да се повиши налягането в съдовете на белия дроб и дишането да се влоши. Това е възможно обяснение за бързото облекчение при Свилен, особено при описания двустранен застой. Епикризата не посочва пиковото кръвно по време на кризата и не установява, че катетърът я е причинил. Стойността около 200 е съобщеното от вас кръвно, а измереният в Токуда хемоглобин е 98 g/L. academic.oup.com</p>
+    const content = article.querySelector(
+        "#tokuda-letter-content"
+    );
 
+    const status = article.querySelector(
+        "#tokuda-copy-status"
+    );
 
-<section id="epicrisis-comparison" style="max-width:1180px;margin:20px auto;padding:0 28px;">
-  
-  <dl style="margin:0;">
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">„14 курса лъчелечение“</dt>
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">За гръдната лъчетерапия в София имаме 15 планирани и 6 съобщени проведени фракции, с последна процедура на 20.11. Отделно за мозъчната метастаза са записани 30 Gy в 5 фракции. От разчетения текст не става ясно за кое лечение се отнася числото 14. Точният брой за гръдния кош трябва да се свери с протокола от лъчетерапията.</dd>
+    function getLetter() {
+        return content.innerText.trim();
+    }
 
-    <dt style="font-weight:700;color:#066c60;margin:14px 0 4px;">„На хрониодиализа от 27.10“</dt>
-    
+    article.querySelector("#copy-tokuda-letter")
+        .addEventListener("click", async function () {
 
-    
-    
+            try {
+                await navigator.clipboard.writeText(
+                    getLetter()
+                );
 
-    
-     <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;"> 
-</dd><dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Повишеният CRP остава с неизяснена причина. На 02.12 CRP е 92,2 mg/L, левкоцитите са 12,5 G/L, а неутрофилите 9,79 G/L. При приемането Свилен е без температура. По време на престоя е записан Амоксиклав, но епикризата не посочва дали е даден профилактично около операцията или за предполагаема инфекция. За този престой няма описан микробиологичен резултат. Затова документът оставя отворен въпроса имало ли е инфекция и какво е обяснявало възпалителните показатели.
+                status.textContent =
+                    "Текстът е копиран успешно.";
 
+            } catch (error) {
 
-</dd>
+                status.textContent =
+                    "Копирането е недостъпно. " +
+                    "Използвайте бутона Изтегли TXT.";
 
-    
-    <dd style="margin:0 0 12px;padding-left:16px;border-left:3px solid #6fa69b;color:#193246;">Хемоглобинът се подобрява, но анемията продължава. На 01.12 е 78 g/L, а на 02.12 е 98 g/L. В епикризата няма по-късна стойност, която да покаже дали се е задържал след операцията. Предишният силно положителен директен Coombs от 23.11 остава важен за общата картина. На 02.12 общият билирубин е в норма, а LDH е близо до горната граница. Тези резултати сами по себе си не изясняват дали е имало разграждане на еритроцити през предходния период.
-</dd>
-  </dl>
-</section></section><p>Изписан от Токуда на 05.12. Гръдният хирург е преценил по снимката, че дренаж не се налага, и е обсъдил тумора като причина за намаления дихателен капацитет.  </p><p><a href="#hb-trend">Хемоглобин и кръвопреливане</a> · <a href="#warning-signs">11–20 ноември</a> · <a href="#return-25">Повторен прием на 25.11</a></p><a href="#summer-labs">Юли – септември</a>　<a href="#discharge-labs">29.11 – 01.12</a>　<a href="#cxr-diagnoses">Рентгенографии на гръдния кош</a>　<section id="key-events">
+            }
+        });
+
+    article.querySelector("#download-tokuda-letter")
+        .addEventListener("click", function () {
+
+            const blob = new Blob(
+                ["\uFEFF" + getLetter()],
+                { type: "text/plain;charset=utf-8" }
+            );
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                "Iskane_Tokuda_07-12-2026.txt";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(function () {
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+        });
+
+})();
+</script>
+<main>
+<section class="last" id="current-status"><p><a href="#hb-trend">Хемоглобин и кръвопреливане</a> · <a href="#warning-signs">11–20 ноември</a> · <a href="#return-25">Повторен прием на 25.11</a></p><a href="#summer-labs">Юли – септември</a>　<a href="#discharge-labs">29.11 – 01.12</a>　<a href="#cxr-diagnoses">Рентгенографии на гръдния кош</a>　<section id="key-events">
     <h2>Ключови събития</h2>
 
     <div class="timeline">
@@ -1124,8 +1871,5 @@ CRRT е спряна на 29.11, кислородът — на 30.11. Изпис
 
 
 <footer class="dossier-footer">Поверително медицинско досие · 2026 г.<br>Предназначено за медицинско проследяване и консултации със специалисти.</footer><script>(()=>{const m=document.querySelector('#dossier-menu>details');const q=matchMedia('(max-width:800px)');const resize=()=>{m.open=!q.matches};resize();q.addEventListener('change',resize)})();</script>
-
-
-
 
 </body></html>
